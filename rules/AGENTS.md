@@ -19,8 +19,8 @@
 - Always establish and push a **base integration branch** containing `.ai/WORKER_PLAN.md` (big picture, non-goals, and every worker's non-overlapping responsibilities) before launching cloud workers.
 
 ## 5. Live Local Verification Only — No Tests
-- **Strictly forbidden:** Running existing unit tests, integration tests, or end-to-end tests, AND creating any new unit, integration, or end-to-end tests (no `pytest`, `jest`, `vitest`, `nx test`, Playwright test suites, or new test files).
-- **Required instead:** Spin up the real system/server locally, exercise the change directly, and provide concrete observed evidence that it works:
+- **Strictly forbidden:** Running existing unit, integration, or end-to-end tests; creating any new unit, integration, or end-to-end tests (`*.test.*`, `*.spec.*`, `test_*.py`, `tests/` folders, `pytest`, `jest`, `vitest`, `nx test`, Playwright suites); adding test runners, test scripts, or CI test steps; and adding code that exists only for tests (test fixtures, test helpers, fault-injection hooks).
+- **Required instead:** Typecheck the change, spin up the real system/server locally, exercise it directly, and provide concrete observed evidence that it works:
   - **Bug fix:** Reproduce live on the running system first, record the failure, apply the fix, re-run the same live flow, and report before/after.
   - **Performance:** Measure before/after latencies, timings, or query plans against realistic data on the running system.
   - **UI change:** Run the real app locally, inspect in a browser, and provide screenshots.

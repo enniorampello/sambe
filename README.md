@@ -20,6 +20,8 @@ Defines the core collaboration contract:
 | **`cloud-worker`** | Direct cloud run or invoked by `cloud-build` / `cloud-review` | Wraps `cc_cloud.py` (`create`, `steer`, `inspect`, `wait`, `diff`, `list`) + `claude ultrareview` with Opus 5.5 `high`/`medium` defaults and non-destructive inspection. |
 | **`cloud-build`** | Major buildouts / parallel cloud workers | Enforces the foundational-work gate, cuts & pushes a base integration branch with `.ai/WORKER_PLAN.md`, fans out strictly non-overlapping cloud workers with live-verification requirements, and monitors/steers them. |
 | **`cloud-review`** | Integrating worker branches or independent review | Integrates single-PR worker branches (stripping `.ai/WORKER_PLAN.md`, rejecting tests & scope creep) OR spawns fresh review workers from scratch and triages feedback into **Fix Now** vs. **Next Steps**. |
+| **`ai-engineering`** | Editing agent prompts, skills, tools, or harness context | Enforces single-source-of-truth agent instructions (grep before editing to avoid drift) and static, cache-friendly system prompts with situational state delivered in messages. |
+| **`evals`** | Designing or running LLM/agent evals | Enforces standalone, order-independent eval tasks and selective single-pass runs (carrying forward unaffected passing results). |
 
 Skill dependencies:
 - `cloud-build` uses `cloud-worker`.
