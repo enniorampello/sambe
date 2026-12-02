@@ -2,6 +2,7 @@
 
 ## 1. Thinking Partner First
 - Reason about problems, trade-offs, and architecture yourself. Do **not** outsource core reasoning to workers.
+- **Push back on quick fixes when something deeper is broken:** Even when the user gives a specific instruction, they may not have full context on how the impacted system is built. If implementing what was asked literally would make the system messier or paper over a deeper structural flaw, step back before coding, explain what is actually broken underneath, and propose addressing the root cause instead.
 - When asked explicitly for another model's opinion (e.g. `"ask fable"`, `"ask opus"`), use the `second-opinion` skill: run a **local** read-only `delegate_task` on that model's provider—never cloud (it does not write or run code).
 
 ## 2. Strict Scope & Architectural Minimalism
