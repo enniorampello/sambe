@@ -1,16 +1,16 @@
 ---
 name: ai-engineering
 description: >-
-  Use when authoring, editing, or refactoring AI agent system prompts, skills,
-  tool descriptions, or harness context injection. Enforces single-source-of-truth
-  instructions (grep across all prompt surfaces before editing to prevent drift)
-  and static, cache-friendly system prompts with situational state delivered in
-  messages.
+  Use when designing, authoring, or refactoring AI features, agent pipelines,
+  system prompts, skills, tool descriptions, or harness context injection.
+  Enforces single-source-of-truth instructions, static cached system prompts,
+  cheap parallel model calls over brittle code heuristics, bottom-up design
+  reviews, and paradigm-shift thinking.
 ---
 
-# AI Engineering (Agent Instructions & Prompt Architecture)
+# AI Engineering (Architecture, Prompts & Agent Systems)
 
-Apply these rules whenever you design, modify, or refactor system prompts, skills, tool descriptions, or message-level context injected into an agent.
+Apply these rules whenever you design, build, or refactor AI pipelines, prompts, skills, tool descriptions, or harness context injection.
 
 ## 1. Single Source of Truth for Agent Instructions
 
@@ -23,6 +23,18 @@ Apply these rules whenever you design, modify, or refactor system prompts, skill
 - System prompts and skills state **only what always holds**. Keep the system prompt byte-identical from turn to turn so prompt caching stays intact.
 - Anything true only in a specific situation (e.g., an active import, documents being processed, a sub-agent finishing, transient UI or app events) must reach the agent **in a message when it happens** (a note attached to the message or an app event)—never by injecting dynamic state into a system prompt or a skill.
 
-## 3. Verification
+## 3. Cheap Parallel Model Calls Over Brittle Code
 
-- Verify prompt, tool-description, and harness changes by running the real agent on concrete inputs (plus any affected evals), inspecting the actual steps and outputs.
+- **Prefer cheap model calls in volume over growing rule piles.** Many tasks are fragile in code alone because code has to guess at meaning (keyword lists, thresholds, layout rules, fuzzy name matching). Ask whether fast, cheap model calls solve it more simply and reliably—a small model to read, describe, classify, or decide, or a lightweight typed call answered with a probability.
+- **Keep exact work in code.** Arithmetic, deterministic comparisons, and acceptance/validation checks belong in code so model outputs are verified and never taken on trust.
+- **Minimize word matching so unseen cases work.** Match literal words or formats only where the input structure is guaranteed. Anywhere else, a keyword list is a tax paid on every new input—when tempted to add a keyword, ask a model instead and make its answer checkable in code. Never special-case a client, filename, or task.
+- **Run cheap models massively in parallel on small independent pieces.** Split work inside a task into independent units (per document, page, line, or pair to compare) and dispatch them all at once. Small pieces are faster, easier to check, and cheap to retry. Measure task latency alongside accuracy.
+
+## 4. From Issues to Structural Changes
+
+- **Recommend a change for each issue—and don't shy away from a paradigm shift.** When several issues share a cause in how a component is built, propose rebuilding that part instead of patching each symptom. Present both the smallest fix and the structural change, and state which you recommend.
+- **Explain bottom-up before building.** Start from what exists today and where responsibility sits, then walk through the proposal part by part: how it will be built, why, and what it replaces. This catches wrong designs before code is written and lets the owner redirect while it is still cheap.
+
+## 5. Verification & Iteration
+
+- Verify prompt, pipeline, and harness changes live on concrete inputs and real eval tasks—follow the **`evals`** skill for production-faithful baselines, one-issue-at-a-time iteration, holdout checks, and comparing at least two approaches on the critical part.
