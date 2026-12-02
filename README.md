@@ -21,7 +21,7 @@ Defines the core collaboration contract:
 | **`cloud-build`** | Major buildouts / parallel cloud workers | Enforces the foundational-work gate, cuts & pushes a base integration branch with `.ai/WORKER_PLAN.md`, fans out strictly non-overlapping cloud workers with live-verification requirements, and monitors/steers them. |
 | **`cloud-review`** | Integrating worker branches or independent review | Integrates single-PR worker branches (stripping `.ai/WORKER_PLAN.md`, rejecting tests & scope creep) OR spawns fresh review workers from scratch and triages feedback into **Fix Now** vs. **Next Steps**. |
 | **`ai-engineering`** | Designing AI pipelines or editing prompts, skills, tools, or harness context | Enforces single-source-of-truth instructions, static cached system prompts, cheap parallel model calls over brittle code/keyword heuristics, bottom-up design proposals, and paradigm-shift thinking. |
-| **`evals`** | Designing, baselining, running, or iterating on LLM/agent evals | Enforces production-faithful baselines, standalone tasks, selective single-pass runs, one-issue-at-a-time iteration, holdout checks, and multi-approach POC comparisons. |
+| **`evals`** | Building eval datasets or baselining, running, and iterating on evals | Enforces production-driven dataset curation (blind-reviewed golden labels, planted defects, refrain twins, verified code+LLM grading, app-agnostic adapters), production-faithful baselines, selective single-pass runs, one-issue-at-a-time iteration, holdouts, and multi-approach POC comparisons. |
 
 Skill dependencies:
 - `cloud-build` uses `cloud-worker`.
