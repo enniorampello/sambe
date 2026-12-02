@@ -1,0 +1,32 @@
+# Worker Plan: <Feature / Initiative Title>
+
+> Temporary coordination file for parallel cloud workers on `<base-integration-branch>`.
+> **Delete this file before opening the final PR.**
+
+## 1. Big Picture & Goal
+<2-4 sentences describing the problem we are solving and the target end state.>
+
+## 2. Explicit Non-Goals (Out of Scope)
+- <Thing we are intentionally NOT building in this pass>
+- <Edge case or follow-up explicitly deferred to Next Steps>
+
+## 3. Foundation Already Landed on This Branch
+- <Key files, migrations, shared types/interfaces, or architecture already committed here>
+
+## 4. Worker Roster & Ownership (Strictly Non-Overlapping)
+
+| Worker | Model / Effort | Owned Paths (Writable) | Dependencies (Read-Only) | Deliverable | Live Verification Required |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `<worker-1>` | Opus 5.5 / `high` | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run server & prove it works>` |
+| `<worker-2>` | Opus 5.5 / `high` | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run server & prove it works>` |
+
+## 5. Non-Negotiable Rules for All Workers
+1. **Zero overlap:** Only edit files within your owned paths above. If a shared contract needs a change, stop and report it rather than editing another worker's area.
+2. **Strict scope & minimalism:** Implement only what is required. Favor **deleting and restructuring** over adding code to patch around edge cases.
+3. **NO tests:** Do **not** run existing unit, integration, or end-to-end tests, and do **not** create any new unit, integration, or end-to-end tests.
+4. **Live local verification required:** Spin up the real server/system locally, exercise your change directly, and report concrete observed evidence in your final summary:
+   - Bug fix → live before/after reproduction on the running system
+   - Performance → real before/after timings / query plans on realistic data
+   - UI change → screenshots from the running app in a browser
+   - Prompt / agent / harness change → live agent steps/outputs + affected evals (if evals exist)
+5. **Completion:** Commit and push to your cloud branch and end your final response with `CLOUD_TASK_DONE`.
