@@ -5,7 +5,7 @@ description: >-
   Anthropic Cloud (`claude --cloud`) workers via `cc_cloud.py` (and running
   `claude ultrareview`). Default model is Opus 5.5 (`high` effort by default,
   `medium` for straightforward tasks). Used directly for single cloud jobs and
-  composed by `cloud-build` and `cloud-review`.
+  composed by `build` and `review`.
 ---
 
 # Cloud Worker (`cc_cloud.py`)

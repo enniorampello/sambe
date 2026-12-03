@@ -1,0 +1,4 @@
+# Machine-local repo profiles (never commit private repo or provider names)
+rules/*.local.md
+
+.DS_Store

@@ -14,7 +14,7 @@ Use this skill **only** when the user explicitly asks for another model's opinio
 ## Steps
 
 1. **Resolve the target provider & model:**
-   - Call `orchestrator_capabilities` (if not already called in this thread) to find an enabled provider instance offering the requested model (for example, `fable` → `claude-fable-5-2`, `opus` → `claude-opus-5-5`, `sonnet` → `claude-sonnet-5-5` under `claudeAgent_claude_counsel`, or the matching provider for another requested model).
+   - Call `orchestrator_capabilities` (if not already called in this thread) to find an enabled provider instance offering the requested model (for example, `fable` → `claude-fable-5-2`, `opus` → `claude-opus-5-5`, `sonnet` → `claude-sonnet-5-5` under an enabled `claudeAgent` provider instance, or the matching provider for another requested model).
    - If the requested model or its provider is disabled or unavailable, report that directly—**never** silently substitute a different model or provider.
 
 2. **Delegate locally (`delegate_task`):**
