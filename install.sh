@@ -34,8 +34,34 @@ link_path() {
   echo "Linked $dst -> $src"
 }
 
-# 1. Antigravity (native global config)
-link_path "$REPO_DIR" "$HOME/.gemini/config/plugins/sambe"
+link_skills() {
+  local dst_dir="$1"
+  for skill_dir in "$REPO_DIR"/skills/*; do
+    [[ -d "$skill_dir" ]] || continue
+    skill_name="$(basename "$skill_dir")"
+    link_path "$skill_dir" "$dst_dir/$skill_name"
+  done
+}
+
+link_agents_md() {
+  local src="$1"
+  local dst="$2"
+  if [[ ! -e "$dst" || ( -f "$dst" && ! -s "$dst" ) ]]; then
+    rm -f "$dst"
+    link_path "$src" "$dst"
+  elif [[ -L "$dst" ]]; then
+    link_path "$src" "$dst"
+  else
+    echo "Note: $dst already has content; include $src manually if desired."
+  fi
+}
+
+# 1. Antigravity (native CLI + T3 Code)
+# T3 Code automatically mirrors ~/.gemini/AGENTS.md and ~/.gemini/config/skills
+# into every Antigravity provider profile (existing and newly created), whereas
+# ~/.gemini/config/plugins is not mirrored.
+link_agents_md "$REPO_DIR/rules/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+link_skills "$HOME/.gemini/config/skills"
 
 # Remove legacy standalone claude-cloud skill if present (now bundled in sambe)
 if [[ -d "$HOME/.gemini/config/skills/claude-cloud" && ! -L "$HOME/.gemini/config/skills/claude-cloud" ]]; then
@@ -43,11 +69,16 @@ if [[ -d "$HOME/.gemini/config/skills/claude-cloud" && ! -L "$HOME/.gemini/confi
   echo "Removed legacy standalone ~/.gemini/config/skills/claude-cloud"
 fi
 
-# 2. T3 Code Antigravity provider configs (if present)
+# Remove legacy sambe plugin symlinks so skills/rules are not double-loaded
+if [[ -L "$HOME/.gemini/config/plugins/sambe" ]]; then
+  rm -f "$HOME/.gemini/config/plugins/sambe"
+  echo "Removed legacy plugin symlink ~/.gemini/config/plugins/sambe"
+fi
 if [[ -d "$HOME/.t3/userdata/providers/antigravity" ]]; then
-  for cfg_dir in "$HOME/.t3/userdata/providers/antigravity"/*/config; do
-    if [[ -d "$cfg_dir" ]]; then
-      link_path "$REPO_DIR" "$cfg_dir/plugins/sambe"
+  for legacy_plugin in "$HOME/.t3/userdata/providers/antigravity"/*/config/plugins/sambe; do
+    if [[ -L "$legacy_plugin" ]]; then
+      rm -f "$legacy_plugin"
+      echo "Removed legacy T3 plugin symlink $legacy_plugin"
     fi
   done
 fi
@@ -57,13 +88,9 @@ if [[ "$ANTIGRAVITY_ONLY" == "true" ]]; then
   exit 0
 fi
 
-# 3. Claude Code (if installed)
+# 2. Claude Code (if installed)
 if [[ -d "$HOME/.claude" ]]; then
-  for skill_dir in "$REPO_DIR"/skills/*; do
-    [[ -d "$skill_dir" ]] || continue
-    skill_name="$(basename "$skill_dir")"
-    link_path "$skill_dir" "$HOME/.claude/skills/$skill_name"
-  done
+  link_skills "$HOME/.claude/skills"
 
   claude_md="$HOME/.claude/CLAUDE.md"
   include_line="@$REPO_DIR/rules/AGENTS.md"
@@ -78,23 +105,10 @@ if [[ -d "$HOME/.claude" ]]; then
   fi
 fi
 
-# 4. Codex (if installed)
+# 3. Codex (if installed)
 if [[ -d "$HOME/.codex" ]]; then
-  for skill_dir in "$REPO_DIR"/skills/*; do
-    [[ -d "$skill_dir" ]] || continue
-    skill_name="$(basename "$skill_dir")"
-    link_path "$skill_dir" "$HOME/.codex/skills/$skill_name"
-  done
-
-  codex_agents="$HOME/.codex/AGENTS.md"
-  if [[ ! -e "$codex_agents" || ( -f "$codex_agents" && ! -s "$codex_agents" ) ]]; then
-    rm -f "$codex_agents"
-    link_path "$REPO_DIR/rules/AGENTS.md" "$codex_agents"
-  elif [[ -L "$codex_agents" ]]; then
-    link_path "$REPO_DIR/rules/AGENTS.md" "$codex_agents"
-  else
-    echo "Note: $codex_agents already has content; include $REPO_DIR/rules/AGENTS.md manually if desired."
-  fi
+  link_skills "$HOME/.codex/skills"
+  link_agents_md "$REPO_DIR/rules/AGENTS.md" "$HOME/.codex/AGENTS.md"
 fi
 
 echo "Done! sambe is installed."

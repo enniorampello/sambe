@@ -34,10 +34,10 @@ git clone <your-repo-url> ~/code/sambe
 ~/code/sambe/install.sh
 ```
 
-`install.sh` is idempotent and creates symlinks (so `git pull` updates every harness immediately):
-- **Antigravity:** symlinks the repo as a global plugin at `~/.gemini/config/plugins/sambe` (auto-loads both `rules/AGENTS.md` and `skills/*`) and removes any legacy standalone `~/.gemini/config/skills/claude-cloud`.
-- **Claude Code:** symlinks each skill into `~/.claude/skills/` and adds an `@~/code/sambe/rules/AGENTS.md` include to `~/.claude/CLAUDE.md` (with `--claude` or automatically when `~/.claude` exists).
-- **Codex:** symlinks each skill into `~/.codex/skills/` (when `~/.codex` exists).
+`install.sh` is idempotent and creates symlinks (so `git pull` updates every harness immediately; re-run `install.sh` when adding new skills):
+- **Antigravity & T3 Code:** symlinks `rules/AGENTS.md` to `~/.gemini/AGENTS.md` and each skill into `~/.gemini/config/skills/` (the exact user-config paths T3 Code automatically mirrors into every existing and newly created Antigravity profile), and cleans up any legacy plugin symlinks or standalone `~/.gemini/config/skills/claude-cloud`.
+- **Claude Code:** symlinks each skill into `~/.claude/skills/` and adds an `@~/code/sambe/rules/AGENTS.md` include to `~/.claude/CLAUDE.md` (automatically when `~/.claude` exists).
+- **Codex:** symlinks `rules/AGENTS.md` to `~/.codex/AGENTS.md` and each skill into `~/.codex/skills/` (when `~/.codex` exists).
 
 Pass `--antigravity-only` to wire up only Antigravity.
 
