@@ -24,6 +24,7 @@ Defines the core collaboration contract:
 | **`cloud-worker`** | Direct cloud run or invoked by `build` / `review` | Thin transport primitive wrapping `cc_cloud.py` (`create`, `steer`, `inspect`, `wait`, `diff`, `list`) + `claude ultrareview` in Anthropic Cloud with Opus 5.5 `high`/`medium` defaults and non-destructive inspection. |
 | **`ai-engineering`** | Designing AI pipelines or editing prompts, skills, tools, or harness context | Enforces single-source-of-truth instructions, static cached system prompts, cheap parallel model calls over brittle code/keyword heuristics, bottom-up design proposals, and paradigm-shift thinking. |
 | **`evals`** | Building eval datasets or baselining, running, and iterating on evals | Enforces production-driven dataset curation (blind-reviewed golden labels, planted defects, refrain twins, verified code+LLM grading, app-agnostic adapters), production-faithful baselines, selective single-pass runs, one-issue-at-a-time iteration, holdouts, and multi-approach POC comparisons. |
+| **`visualize`** | `"visualize"`, `"show me"`, `"give me a diagram"`, `"draw how X works"` | Produces crisp 2D SVG block diagrams with minimal component blocks, concise typed I/O schemas on connecting edges, explicit trust/infra boundaries, a self-contained legend + complete acronym glossary, and prose kept outside the diagram. |
 
 Skill dependencies:
 - `build` dispatches through `t3-worker` or `cloud-worker` depending on the active repo profile.
