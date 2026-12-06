@@ -97,6 +97,11 @@ When a hero or section showcases the product interface:
   - Communicate active agent/background work using a **minimal rotating `13px` SVG arc spinner + subtle text shimmer** (disabled cleanly under `prefers-reduced-motion: reduce`)—never flashing dots or loud progress bars.
 - **Respect CTA Hierarchy Inside the Preview:**
   - All in-preview buttons use the muted flat tinted surface (`rgba(ink, 0.08)`, borderless, shadowless)—never bright white/ivory fills that compete with the page's primary CTA above.
+- **Stage Previews on a Textured Backdrop with a Seamless `mask-image` Dissolve:**
+  - Give app previews embedded in feature sections a subtle textured stage backdrop (e.g., brushed monochrome grain) distinct from the page ground so they unmistakably read as embedded software windows rather than raw tables floating on the page.
+  - Dissolve the bottom of cropped preview stages seamlessly into the page ground with CSS `mask-image: linear-gradient(...)` rather than an opaque gradient overlay, which avoids visible grain-seam edges against a textured body background.
+- **Mute Secondary Encodings Inside Dark Previews:**
+  - Keep secondary status and risk glyphs (stepped bars, indicators, pill borders) calmly muted in warm-neutral opacities rather than high-contrast pure white, reserving bright ink for primary titles and figures so the UI stays quiet, refined, and legible at a glance.
 
 ---
 
@@ -109,6 +114,9 @@ When a hero or section showcases the product interface:
 - **Sharp, Direct Copy (Anti-Cliché):**
   - Keep hero copy concrete and concise (2 short headline lines; 2-line opening paragraph max).
   - Never use worn SaaS formulas (*"Meno X, più Y"*, *"come dovrebbe essere"*, *"senza lavoro manuale"*), never enumerate raw document types, and never tack compliance/qualifier phrases awkwardly after a trailing comma.
+- **Declarative Domain-Object Voice:**
+  - Avoid both 2nd-person tutorial narration (*"Carichi i dati, selezioni le voci, ottieni..."* / *"You upload, you click..."*) and repetitive brand-as-subject loops (*"<Product> maps..."*, *"<Product> checks..."*).
+  - Make the **domain artifact or workflow** the grammatical subject (e.g., *"Every account maps to the statutory layout"*, *"Journal anomalies surface across the full ledger"*). Name the human role only for judgment or sign-off, and name the AI/agent only inside the section specifically about the agent.
 - **Zero Missing-Glyph Boxes (`□`):** Never place exotic Unicode symbols (`★`, `✦`, `◈`, `⌘`, `↺`, `⬡`, emojis) inside webfont text; use crisp inline `<svg>` (`stroke="currentColor" stroke-width="1.5"`).
 
 ---
