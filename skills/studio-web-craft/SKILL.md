@@ -93,6 +93,8 @@ When a hero or section showcases the product interface:
   - Anchor the left rail with 1–3 high-resonance domain numbers/benchmarks above the navigation list—no metric footers, no redundant labels, no decorative charts.
 - **Collapse Redundant Columns into One Clean Trailing Slot:**
   - In main work lists/tables, avoid separate `Status` and `Action` columns where half the action cells sit empty. Collapse them into **one right-aligned trailing slot** per row: show either the live progress indicator (`◌ In corso`), the single actionable quiet button (`Esamina` / `Approva`), or the completed state (`Verificata`), while the concise detail sits directly beneath the item title on the left.
+- **Zero Information Repetition Inside Preview Rows:**
+  - Never duplicate a row's status or action in both subtext and its right-side state/button (e.g., no *"letter ready to prepare"* subtitle beside a *Generate letter* button, no *"discrepancy"* subtitle beside a *Discrepancy* badge).
 - **Live Progress Without Loud Animation:**
   - Communicate active agent/background work using a **minimal rotating `13px` SVG arc spinner + subtle text shimmer** (disabled cleanly under `prefers-reduced-motion: reduce`)—never flashing dots or loud progress bars.
 - **Respect CTA Hierarchy Inside the Preview:**
