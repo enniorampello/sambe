@@ -47,7 +47,7 @@ Confirm `"loggedIn": true` and `"authMethod": "claude.ai"`. If not logged in, st
 - **Mandatory coding-worker rules to include in every implementation prompt:**
   1. Stay strictly within scope; favor deleting and restructuring over adding edge-case code.
   2. **NEVER** run existing unit, integration, or e2e tests, and **NEVER** write new unit, integration, or e2e tests.
-  3. **MUST** spin up the real system/server locally and provide concrete observed evidence that the change works (before/after bug repro, real perf measurements, UI screenshots, or live agent runs + affected evals when evals exist).
+  3. **MUST** spin up the real system/server locally and provide concrete observed evidence that the change works (before/after bug repro, real perf measurements, saved PNG screenshots for any UI change — required for both the PR description and final user summary — or live agent runs + affected evals when evals exist).
   4. Push changes to the cloud session's branch and end the final message with `CLOUD_TASK_DONE`.
 
 ## 3. Async Wait / Auto-Wakeup

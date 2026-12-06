@@ -58,7 +58,7 @@ Every worker prompt MUST include:
 3. **Architecture discipline:** Favor deleting and restructuring over adding edge-case code.
 4. **Verification rule (non-negotiable):**
    - **FORBIDDEN:** Do NOT run existing unit tests, integration tests, or end-to-end tests, and do NOT write any new unit, integration, or e2e tests.
-   - **REQUIRED:** Typecheck and spin up the real application/server locally, exercise your change directly, and include concrete observed proof in your final summary (live before/after bug repro, real perf measurements/query plans, UI screenshots, or live agent runs + affected evals if evals exist for the changed area).
+   - **REQUIRED:** Typecheck and spin up the real application/server locally, exercise your change directly, and include concrete observed proof in your final summary (live before/after bug repro, real perf measurements/query plans, real browser screenshots saved as PNGs for any UI change — required for both the PR description and final user summary — or live agent runs + affected evals if evals exist for the changed area).
 5. **Handoff:** Commit your changes on your worker branch (and push if using `cloud-worker`), report the branch/commit SHA + observed verification evidence + any open questions, and follow the backend's completion handoff (`CLOUD_TASK_DONE` for `cloud-worker`; concise final summary for `t3-worker`).
 
 Report the launched worker names and handles (child thread / task IDs for `t3-worker`; session IDs and `https://claude.ai/code/...` URLs for `cloud-worker`) to the user.

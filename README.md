@@ -25,6 +25,7 @@ Defines the core collaboration contract:
 | **`ai-engineering`** | Designing AI pipelines or editing prompts, skills, tools, or harness context | Enforces single-source-of-truth instructions, static cached system prompts, cheap parallel model calls over brittle code/keyword heuristics, bottom-up design proposals, and paradigm-shift thinking. |
 | **`evals`** | Building eval datasets or baselining, running, and iterating on evals | Enforces production-driven dataset curation (blind-reviewed golden labels, planted defects, refrain twins, verified code+LLM grading, app-agnostic adapters), production-faithful baselines, selective single-pass runs, one-issue-at-a-time iteration, holdouts, and multi-approach POC comparisons. |
 | **`visualize`** | `"visualize"`, `"show me"`, `"give me a diagram"`, `"draw how X works"` | Produces crisp 2D SVG block diagrams with minimal component blocks, concise typed I/O schemas on connecting edges, explicit trust/infra boundaries, a self-contained legend + complete acronym glossary, and prose kept outside the diagram. |
+| **`studio-web-craft`** | Designing or building marketing websites and desktop web apps | Studio-grade visual direction, anti-AI-slop craft (no floating bordered cards, sharp architectural geometry, crossing `+` hairlines, equal corner insets, 1-CTA above-the-fold discipline, authentic product previews, open ground layouts), and live visual verification. |
 
 Skill dependencies:
 - `build` dispatches through `t3-worker` or `cloud-worker` depending on the active repo profile.

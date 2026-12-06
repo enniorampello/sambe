@@ -40,7 +40,7 @@ Call `delegate_task`:
   1. Never include secrets or API keys in `task`.
   2. Read `.ai/WORKER_PLAN.md` (when present) and stay strictly within your assigned paths/scope; favor deleting and restructuring over edge-case patches.
   3. **NEVER** run existing unit, integration, or end-to-end tests, and **NEVER** write new unit, integration, or end-to-end tests.
-  4. **MUST** typecheck, spin up the real system/server locally, exercise the change directly, and report concrete observed proof (live before/after bug repro, real perf measurements/query plans, UI screenshots, or live agent runs + affected evals when evals exist).
+  4. **MUST** typecheck, spin up the real system/server locally, exercise the change directly, and report concrete observed proof (live before/after bug repro, real perf measurements/query plans, saved browser screenshots for any UI change — required for both the PR description and final user summary — or live agent runs + affected evals when evals exist).
   5. Commit your changes on your worktree branch and return: branch name, HEAD commit SHA, files changed, observed verification proof, and any open questions. Do not open or watch PRs unless explicitly asked (delegated children never watch PRs).
 
 Keep each returned `taskId` (and child thread link) for reference.

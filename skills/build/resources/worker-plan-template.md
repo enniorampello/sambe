@@ -27,6 +27,6 @@
 4. **Live local verification required:** Typecheck, spin up the real server/system locally, exercise your change directly, and report concrete observed evidence in your final summary:
    - Bug fix → live before/after reproduction on the running system
    - Performance → real before/after timings / query plans on realistic data
-   - UI change → screenshots from the running app in a browser
+   - UI change → saved PNG screenshots from the running app in a browser (mandatory for both the PR description and the final summary to the user)
    - Prompt / agent / harness change → live agent steps/outputs + affected evals (if evals exist)
 5. **Completion:** Commit your changes on your worker branch (and push + end with `CLOUD_TASK_DONE` when running on `cloud-worker`), and return your branch/commit SHA plus your observed verification proof.

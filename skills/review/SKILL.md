@@ -44,7 +44,10 @@ For each worker:
    - Resolve any glue cleanly yourself.
    - **Delete `.ai/WORKER_PLAN.md`** (and `.ai/` if empty) before opening the PR so temporary coordination docs don't land on `main`.
    - Run the integrated system locally yourself and verify the end-to-end behavior live (again: no unit/integration/e2e test suites).
-   - Push and **open the PR** with concrete observed proof in the PR description (measurements, before/after screenshots or layout observations, eval results, verbatim before/after quotes, or live bug repro before/after).
+   - Push and **open the PR** with concrete observed proof in the PR description (measurements, eval results, verbatim before/after quotes, or live bug repro before/after).
+   - **Mandatory for any UI change (BOTH places):**
+     1. **PR description:** Capture screenshots of every changed UI view from the running local app, push them to a dedicated orphan `pr-screenshots` branch (never onto the feature branch/`main`), and embed them in the PR description as `![caption](https://github.com/<owner>/<repo>/blob/pr-screenshots/pr-<N>/<file>.png?raw=true)`.
+     2. **Final summary to the user:** Show the screenshots directly in your final reply (`![caption](/absolute/path/to/screenshot.png)`).
 
 ---
 
@@ -62,7 +65,7 @@ When the branch should be reviewed independently (e.g. separate PRs per worker, 
      2. Scope creep or unrequested code
      3. Bad-architecture edge-case band-aids that should be deleted/restructured instead
      4. Any forbidden unit/integration/e2e tests that snuck in
-     5. Whether the live local verification evidence actually proves the behavior
+     5. Whether the live local verification evidence actually proves the behavior (including screenshots in the PR description and summary whenever UI changed)
    - Instruct it **not** to edit code, **not** to run tests, and to return concise, severity-tagged findings (ending with `CLOUD_REVIEW_DONE` on `cloud-worker`).
 
 ---

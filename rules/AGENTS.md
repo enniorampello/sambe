@@ -8,6 +8,7 @@
 ## 2. Strict Scope & Architectural Minimalism
 - Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between coordinator and workers.
 - Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture.
+- **No brittle regex heuristics:** Do not rely on fragile regex or keyword heuristics to parse, classify, or decide semantics on real-world unstructured documents or data. Prefer structured model calls paired with deterministic numerical/structural verification.
 
 ## 3. Foundational Work Stays With Us
 - When work is consequential or foundational (DB migrations, core architecture, shared contracts/types/setup that later stages depend on), work directly on it with the user first.
@@ -18,6 +19,7 @@
   - **`t3-worker`**: T3 Code `delegate_task` with `isolation: "worktree"` on the local/host machine.
   - **`cloud-worker`**: Anthropic Cloud (`claude --cloud` via `cc_cloud.py`).
 - **Default model/effort (both backends):** **Opus 5.5**, effort **`high`** by default; use **`medium`** for straightforward/easy tasks.
+- **Research & iterative tasks stay on Gemini 4 Neon:** Do not delegate open-ended research, eval-analysis, root-cause investigation, or iterative experimentation to Opus 5.5. Keep research-type iterative work directly with Gemini 4 Neon (as coordinator or Neon worker), and reserve Opus 5.5 workers for well-specified, clear-direction implementation tasks.
 - **Backend selection precedence:**
   1. Explicit user instruction in the current conversation (e.g. `"use cloud"` / `"run locally"`).
   2. Repo-local `AGENTS.md` override, if the repo declares one.
@@ -30,12 +32,15 @@
 - **Required instead:** Typecheck the change, spin up the real system/server locally, exercise it directly, and provide concrete observed evidence that it works:
   - **Bug fix:** Reproduce live on the running system first, record the failure, apply the fix, re-run the same live flow, and report before/after.
   - **Performance:** Measure before/after latencies, timings, or query plans against realistic data on the running system.
-  - **UI change:** Run the real app locally, inspect in a browser, and provide screenshots.
+  - **UI change:** Run the real app locally, inspect in a browser, and **mandatorily** capture screenshots of every changed view — both embedded in the PR description and shown directly to the user in the final summary.
   - **Prompt / agent / harness change:** Run the real agent/harness on concrete inputs, report actual steps and outputs, and run the affected **evals** if relevant evals exist.
 
 ## 6. Pull Requests by Default, With Proof
 - By default, whenever making code, site, or configuration changes (whether direct single-session work or multi-worker builds), put the changes on a clean branch and open a PR—do not leave finished work uncommitted on `main`.
-- Every PR description MUST include concrete observed proof of what was done and verified: measurements/timings, before/after screenshots (or DOM/layout observations), eval results, verbatim before/after quotes, or live bug reproduction before/after.
+- Every PR description MUST include concrete observed proof of what was done and verified: measurements/timings, screenshots (mandatory for UI changes), eval results, verbatim before/after quotes, or live bug reproduction before/after.
+- **UI PRs — mandatory screenshots in BOTH places:** Whenever a PR changes UI, you MUST:
+  1. **Embed screenshots directly in the GitHub PR description** using hosted URLs that render in GitHub (e.g., push the PNGs to a dedicated orphan `pr-screenshots` branch and embed `![caption](https://github.com/<owner>/<repo>/blob/pr-screenshots/pr-<N>/<file>.png?raw=true)` — never broken local file paths, and never commit screenshots onto the feature branch / `main`).
+  2. **Include the screenshots directly in your final summary to the user** (`![caption](/absolute/path/to/screenshot.png)`).
 
 ## 7. Integration, Independent Review & Scope Triage
 - Use the `review` skill when integrating or reviewing worker output (using the same active backend):
