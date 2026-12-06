@@ -39,6 +39,10 @@ These habits immediately betray AI-generated interfaces—**avoid all of them co
 - **Ban Fake Browser Chrome & Cliché Clutter:**
   - Never wrap product previews in macOS traffic-light dots, fake URL bars, or floating sticky badges.
   - Never stamp repeated status pills (`New`, category tags, badges) onto every card/row, never use neon glows or scrolling marquees, and never cram 4–5 unrelated micro-widgets into a shapeless bento grid where the eye has no clear focal hierarchy.
+- **Ban Square-Cornered Dot-Pills & Muddy Amber Status Tints:**
+  - **Never** render statuses or warnings as boxed square-cornered pills containing a colored status dot and brownish-amber fills/borders (e.g., `#D99F59` / `#DDB077`). Stay in calm monochrome editorial typography (e.g., crisp primary ink with a subtle dashed hairline or a minimal monochrome inline SVG glyph).
+- **Ban Left-Border Accent & Callout Bands (`border-left: 2px solid ...`):**
+  - **Never** add a vertical colored or highlighted left-border stripe (`border-left: 1px–3px solid ...`) to list rows, active items, tool-step blocks, or callout cards—it is a textbook AI-generated UI tell. Only highlight a left edge when a literal geometric connector line attaches to that edge (e.g., a mapping diagram).
 
 ---
 
@@ -103,7 +107,9 @@ When a hero or section showcases the product interface:
   - Give app previews embedded in feature sections a subtle textured stage backdrop (e.g., brushed monochrome grain) distinct from the page ground so they unmistakably read as embedded software windows rather than raw tables floating on the page.
   - Dissolve the bottom of cropped preview stages seamlessly into the page ground with CSS `mask-image: linear-gradient(...)` rather than an opaque gradient overlay, which avoids visible grain-seam edges against a textured body background.
 - **Mute Secondary Encodings Inside Dark Previews:**
-  - Keep secondary status and risk glyphs (stepped bars, indicators, pill borders) calmly muted in warm-neutral opacities rather than high-contrast pure white, reserving bright ink for primary titles and figures so the UI stays quiet, refined, and legible at a glance.
+  - Keep secondary status and risk glyphs (stepped bars, indicators, subtle hairlines) calmly muted in warm-neutral opacities rather than high-contrast pure white, reserving bright ink for primary titles and figures so the UI stays quiet, refined, and legible at a glance.
+- **Ban ALL-CAPS Tracked Section Labels Inside Product Previews:**
+  - **Never** set group or section headers inside product UI previews in shouted tracked uppercase (`PIANIFICAZIONE`, `ESECUZIONE`). Use calm Sentence case (`Pianificazione`, `Esecuzione`) in muted weight and color (`12px–13px`, `letter-spacing: 0`, `text-transform: none`).
 
 ---
 
@@ -146,7 +152,7 @@ When a hero or section showcases the product interface:
 
 Before finishing:
 1. Syntax-check all JS with `node --check`.
-2. Audit: zero decorative section/figure numbers, zero eyebrows above headings, zero figure captions, zero browser-chrome dots, zero rounded-square grey-bordered buttons, zero pill CTAs, zero shadows/borders behind flat dark-tinted buttons, zero numbers in circles, zero decorative charts, zero sidebar marketing nav, zero disconnected/stopping-short structural lines, zero pale-circle icon bullets, zero `loading="lazy"` on `<img>`, and zero dead `href="#"` links.
+2. Audit: zero decorative section/figure numbers, zero eyebrows above headings, zero figure captions, zero browser-chrome dots, zero rounded-square grey-bordered buttons, zero pill CTAs, zero shadows/borders behind flat dark-tinted buttons, zero square dot-pills or muddy amber status tints, zero left-border accent/callout bands on rows or cards, zero ALL-CAPS tracked section labels inside product previews, zero numbers in circles, zero decorative charts, zero sidebar marketing nav, zero disconnected/stopping-short structural lines, zero pale-circle icon bullets, zero `loading="lazy"` on `<img>`, and zero dead `href="#"` links.
 3. **Visual & Geometric Self-Check (`1440×900`):** Render both the initial viewport (`scrollY = 0`) and scrolled sticky-header state, inspect the rendered PNGs directly, and verify:
    - Equal corner insets on every corner-adjacent squared button (`top === bottom === right`).
    - Exact vertical plumb alignment between nav right edge, stage right edge, and outer rails.
