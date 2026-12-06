@@ -74,8 +74,9 @@ These habits immediately betray AI-generated interfaces—**avoid all of them co
   - Directly below: one substantial, calm focal stage (either an authentic, domain-grounded app preview or clean editorial visual) that fills the viewport naturally and invites scrolling into the next section.
 - **Strict Column Alignment for Every Section Below the Hero:**
   - Every section header's right-side subtitle/copy MUST snap to a real column edge (e.g., the exact right-column left edge of the hero's `1fr 1fr` grid, or the exact left edge of column 2/3 below)—never float at an arbitrary `justify-content: space-between` width in the middle of the page.
+  - **Top-aligned feature bands with a continuing horizontal rule:** In alternating `copy | preview` feature sections, **never vertically center** the copy column floating in mid-air beside the preview. Run a continuous `1px` horizontal line across the full container width aligned with the exact top edge of the preview, and place the feature headline and paragraph directly underneath that line on the opposite side.
   - Give major product capabilities **spacious, dedicated alternating chapters** (one clear focal preview per chapter) rather than cramming unrelated widgets together; alternate section rhythms so no two consecutive bands share the same layout.
-  - Forms live directly on the open architectural ground (2-column split or clean open column, flat borderless tonal inputs, zero outer card box).
+  - Forms live directly on the open architectural ground (centered vertical stack or clean open columns, flat borderless tonal inputs, zero outer card box).
 
 ---
 
@@ -83,6 +84,9 @@ These habits immediately betray AI-generated interfaces—**avoid all of them co
 
 When a hero or section showcases the product interface:
 
+- **Never Mix Landing-Page Marketing Copy Into App Previews:**
+  - Everything inside a product preview must be **100% real, usable UI** that an expert user would actually see and interact with inside the application.
+  - **Never** add marketing KPI banners (`"Compliant · Standard X"`, `"10-year retention"`), explanatory feature blurbs under table rows telling experts what standard domain terms mean, or promotional footer strips (`"Export anytime"`) inside an app preview. Keep all value propositions and explanations in the page's copy column; keep the preview purely authentic software (real tabs, controls, data tables, expandable rows, files, and quiet real-app metadata).
 - **Ground Every Label in the Real Product:** Inspect the actual codebase/docs for exact stage names, domain metrics, and workflow items—never invent generic SaaS filler.
 - **Make the Preview Look Genuinely Usable & Navigable:**
   - Include real top-level stage tabs (matching the product's actual workflow stages) and a **real secondary navigation list** (e.g., a quiet sidebar nav at the bottom of the left rail with a clear active state) so the interface reads as a working, navigable application rather than an inert receipt or static card.
