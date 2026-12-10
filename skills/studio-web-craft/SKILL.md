@@ -1,9 +1,10 @@
 ---
 name: studio-web-craft
 description: >-
-  Studio-grade visual direction, radical editorial simplicity, anti-AI-slop craft,
-  desktop spatial alignment, authentic product previews, and bulletproof frontend
-  engineering for desktop web applications and landing pages.
+  Read BEFORE building or redesigning any desktop web application or landing
+  page. Enforces studio-grade visual direction, radical editorial simplicity,
+  anti-AI-slop craft, desktop spatial alignment, authentic product previews,
+  and clean frontend engineering.
 ---
 
 # Studio Web Craft

@@ -1,21 +1,13 @@
----
-name: cloud-worker
-description: >-
-  Low-level primitive for creating, steering, inspecting, diffing, and awaiting
-  Anthropic Cloud (`claude --cloud`) workers via `cc_cloud.py` (and running
-  `claude ultrareview`). Default model is Opus 5.5 (`high` effort by default,
-  `medium` for straightforward tasks). Used directly for single cloud jobs and
-  composed by `build` and `review`.
----
+# Cloud Worker (`cc_cloud.py`) — Opt-In Backend Reference
 
-# Cloud Worker (`cc_cloud.py`)
+Use this backend **only** when the user explicitly requests Anthropic Cloud (e.g., `"in cc cloud"`, `"use cloud"`).
 
 Wraps the local `claude` CLI/TUI in `--ax-screen-reader` mode to run isolated workers in **Anthropic Cloud** without touching your local git working tree.
 
-Locate the bundled helper script relative to this skill directory (`./scripts/cc_cloud.py`):
+Locate the bundled helper script relative to the `build` skill directory (`../scripts/cc_cloud.py` from this reference file):
 
 ```bash
-CC_CLOUD="<path-to-this-skill>/scripts/cc_cloud.py"
+CC_CLOUD="<path-to-build-skill>/scripts/cc_cloud.py"
 ```
 
 ## Defaults

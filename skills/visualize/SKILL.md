@@ -1,12 +1,12 @@
 ---
 name: visualize
 description: >-
-  Use whenever the user asks to visualize something or requests a diagram or
-  visual explanation (e.g. "visualize", "show me", "give me a diagram", "draw
-  how X works", "map out the architecture"). Enforces crisp 2D SVG block
-  diagrams with minimal component blocks, concise typed I/O schemas on
-  connecting edges, explicit trust/infra boundaries, a self-contained legend
-  and complete acronym glossary, and explanatory prose kept outside the diagram.
+  Read BEFORE producing any system diagram, visual explanation, or UI layout
+  mockup comparison—and whenever the user asks to "visualize", "show me", "mock
+  up", "give me a diagram", "draw how X works", or "map out the architecture".
+  Enforces crisp 2D SVG block diagrams with minimal blocks, typed I/O edge
+  schemas, explicit trust/infra boundaries, a legend + acronym glossary, and
+  prose kept outside the diagram.
 ---
 
 # Visualize (Technical Block & Schema Diagrams)

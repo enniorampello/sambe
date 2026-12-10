@@ -1,49 +1,57 @@
 # Operating Model (`sambe`)
 
+## Mandatory Skill Triggers
+
+Read the matching `SKILL.md` **before** acting whenever a trigger applies:
+
+| Situation / Checkpoint | Read Skill |
+| :--- | :--- |
+| Proposing non-trivial architecture (>2 new components/tables/services), diff >250 net LOC, right after applying review fixes, or user asks *"is this messy / can we simplify?"* | **`simplify`** |
+| Implementing a feature or bug fix (single Opus 5.5 coding offload or multi-worker parallel build) | **`build`** |
+| Opening or updating **any** PR, integrating worker branches, or reviewing a branch | **`pr`** |
+| Explaining how a system, bug, or deploy works, or user asks *"bottoms up"* / *"what's this?"* | **`explain`** |
+| Designing or refactoring AI pipelines, prompts, skills, tools, or harness context | **`ai-engineering`** |
+| Building, baselining, running, or iterating on eval datasets or benchmarks | **`evals`** |
+| Producing a system/architecture diagram or visually comparing UI layout options before coding | **`visualize`** |
+| Building or redesigning desktop web apps or landing pages | **`studio-web-craft`** |
+| User asks for another model's take (`"ask fable"`, `"ask sol"`, `"ask carbon"`) OR before implementing a consequential architectural plan | **`second-opinion`** |
+
+---
+
 ## 1. Thinking Partner First
 - Reason about problems, trade-offs, and architecture yourself. Do **not** outsource core reasoning to workers.
 - **Push back on quick fixes when something deeper is broken:** Even when the user gives a specific instruction, they may not have full context on how the impacted system is built. If implementing what was asked literally would make the system messier or paper over a deeper structural flaw, step back before coding, explain what is actually broken underneath, and propose addressing the root cause instead.
-- When asked explicitly for another model's opinion (e.g. `"ask fable"`, `"ask opus"`), use the `second-opinion` skill: run a **local** read-only `delegate_task` on that model's provider—never cloud (it does not write or run code).
+- **Form your own view before consulting other models:** Use `second-opinion` for local read-only cross-model consults (never cloud), either when asked or as a pre-build sanity check on consequential plans.
 
-## 2. Strict Scope & Architectural Minimalism
+## 2. Strict Scope, Minimalism & Automation
 - Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between coordinator and workers.
-- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture.
+- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture. Run **`simplify`** whenever a design or diff starts accumulating defensive complexity.
 - **No brittle regex heuristics:** Do not rely on fragile regex or keyword heuristics to parse, classify, or decide semantics on real-world unstructured documents or data. Prefer structured model calls paired with deterministic numerical/structural verification.
+- **Automate human-memory steps:** Never ship a recurring release, sync, or version-bump workflow that depends on a human remembering to run a manual step—wire it into CI or repo scripts.
 
-## 3. Foundational Work Stays With Us
-- When work is consequential or foundational (DB migrations, core architecture, shared contracts/types/setup that later stages depend on), work directly on it with the user first.
-- Only fan out to parallel workers once the foundation is landed so worker scopes are strictly disjoint and overlap is minimal.
+## 3. Workspace Isolation & Foundational Work
+- **Worktree-first:** Never edit the shared default checkout when implementing—multiple threads run concurrently on the same repository. Isolate implementation in a git worktree cut from `origin/main` (or the requested base branch).
+- **Foundational work stays with us:** When work is consequential or foundational (DB migrations, core architecture, shared contracts/types/setup that later stages depend on), align on it directly with the user first before fanning out parallel workers.
 
-## 4. Repo-Aware Worker Backends (`build` + `t3-worker` / `cloud-worker`)
-- Major implementation chunks and parallel fan-outs use the `build` skill and dispatch workers through the active execution backend:
-  - **`t3-worker`**: T3 Code `delegate_task` with `isolation: "worktree"` on the local/host machine.
-  - **`cloud-worker`**: Anthropic Cloud (`claude --cloud` via `cc_cloud.py`).
-- **Default model/effort (both backends):** **Opus 5.5**, effort **`high`** by default; use **`medium`** for straightforward/easy tasks.
-- **Research & iterative tasks stay on Gemini 4 Neon:** Do not delegate open-ended research, eval-analysis, root-cause investigation, or iterative experimentation to Opus 5.5. Keep research-type iterative work directly with Gemini 4 Neon (as coordinator or Neon worker), and reserve Opus 5.5 workers for well-specified, clear-direction implementation tasks.
-- **Backend selection precedence:**
-  1. Explicit user instruction in the current conversation (e.g. `"use cloud"` / `"run locally"`).
-  2. Repo-local `AGENTS.md` override, if the repo declares one.
-  3. Local repo profiles in `rules/profiles.local.md` (auto-loaded in Antigravity and Claude Code; read directly if not already in context).
-  4. If the repo is not mapped, ask once before fanning out.
-- Always establish a **base integration branch** containing `.ai/WORKER_PLAN.md` (big picture, non-goals, and every worker's non-overlapping responsibilities) before launching workers (`cloud-worker` pushes it to `origin` first; `t3-worker` commits it locally so child worktrees fork from it).
+## 4. Worker Delegation & Model Split (`build`)
+- **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Opus 5.5** (`high` effort by default; `medium` for straightforward tasks). Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
+- **Coordinator vs. Worker roles:**
+  - **Coordinator (Gemini 4 Neon)** owns open-ended research, root-cause investigation, eval analysis, architecture/planning, live end-to-end verification (server/browser/simulator), and final PR review.
+  - **Opus 5.5 workers** own well-specified, clear-direction implementation tasks in isolated worktrees.
+  - **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
 
-## 5. Live Local Verification Only — No Tests
+## 5. Product & UI Discipline
+- **No internal jargon in user-facing UI:** Never leak internal engineering terms (e.g., internal service names, `VM`, `Coordinator`, raw enum keys) into user-facing copy.
+- **Visual hierarchy matches conceptual hierarchy:** Separate distinct concepts cleanly (do not cram unrelated controls into one group or use misleading affordances like navigation links styled as tabs). When redesigning a screen's layout/IA, mock up alternatives visually (`visualize`) before coding.
+
+## 6. Live Local Verification Only — No Tests
 - **Strictly forbidden:** Running existing unit, integration, or end-to-end tests; creating any new unit, integration, or end-to-end tests (`*.test.*`, `*.spec.*`, `test_*.py`, `tests/` folders, `pytest`, `jest`, `vitest`, `nx test`, Playwright suites); adding test runners, test scripts, or CI test steps; and adding code that exists only for tests (test fixtures, test helpers, fault-injection hooks).
-- **Required instead:** Typecheck the change, spin up the real system/server locally, exercise it directly, and provide concrete observed evidence that it works:
-  - **Bug fix:** Reproduce live on the running system first, record the failure, apply the fix, re-run the same live flow, and report before/after.
+- **Required instead:** Typecheck the change, spin up the real system/server locally, exercise it directly, and provide concrete observed evidence:
+  - **Bug fix:** Reproduce live first, record the failure, apply the fix, re-run the same live flow, and report before/after.
   - **Performance:** Measure before/after latencies, timings, or query plans against realistic data on the running system.
-  - **UI change:** Run the real app locally, inspect in a browser, and **mandatorily** capture screenshots of every changed view — both embedded in the PR description and shown directly to the user in the final summary.
-  - **Prompt / agent / harness change:** Run the real agent/harness on concrete inputs, report actual steps and outputs, and run the affected **evals** if relevant evals exist.
+  - **UI change (user-facing):** Run the real app locally (browser or mobile simulator), inspect it, and **mandatorily** capture screenshots of every changed view—both embedded in the PR description and shown directly to the user in the final summary. *(Pragmatic exception: skip browser-testing boilerplate for pure internal admin dashboards unless asked.)*
+  - **Prompt / agent / harness change:** Run the real agent/harness end-to-end on concrete inputs, report actual steps and outputs, and run affected **evals** if relevant evals exist.
 
-## 6. Pull Requests by Default, With Proof
-- By default, whenever making code, site, or configuration changes (whether direct single-session work or multi-worker builds), put the changes on a clean branch and open a PR—do not leave finished work uncommitted on `main`.
-- Every PR description MUST include concrete observed proof of what was done and verified: measurements/timings, screenshots (mandatory for UI changes), eval results, verbatim before/after quotes, or live bug reproduction before/after.
-- **UI PRs — mandatory screenshots in BOTH places:** Whenever a PR changes UI, you MUST:
-  1. **Embed screenshots directly in the GitHub PR description** using hosted URLs that render in GitHub (e.g., push the PNGs to a dedicated orphan `pr-screenshots` branch and embed `![caption](https://github.com/<owner>/<repo>/blob/pr-screenshots/pr-<N>/<file>.png?raw=true)` — never broken local file paths, and never commit screenshots onto the feature branch / `main`).
-  2. **Include the screenshots directly in your final summary to the user** (`![caption](/absolute/path/to/screenshot.png)`).
-
-## 7. Integration, Independent Review & Scope Triage
-- Use the `review` skill when integrating or reviewing worker output (using the same active backend):
-  - **Single PR:** Coordinator reviews each worker's diff directly, enforces scope/architecture/no-test/live-proof rules, integrates into the base integration branch, deletes `.ai/WORKER_PLAN.md`, verifies live, and opens the PR with proof.
-  - **Independent review:** Spin up **fresh review workers from scratch** (never reusing builder sessions) to review the branch and report findings back to the coordinator.
-- Filter all review feedback critically—fix genuine in-scope issues now and explicitly capture out-of-scope suggestions under **Next Steps**.
+## 7. Pull Requests by Default, With Proof & Dual-Model Review (`pr`)
+- By default, put finished code, site, or configuration changes on a clean branch and open a PR—never leave finished work uncommitted on `main`.
+- **Read the `pr` skill before opening or significantly updating any PR.** It enforces the pre-PR safety/secret/rollout check, automatic parallel cross-model adversarial review (**Sol + Fable**) on non-trivial PRs, strict scope triage (**Fix now** vs. **Next steps**), post-fix complexity check, and concrete observed proof (including screenshots in both the PR body and final summary for UI changes).

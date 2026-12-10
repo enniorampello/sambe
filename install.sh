@@ -18,7 +18,7 @@ for arg in "$@"; do
   esac
 done
 
-chmod +x "$REPO_DIR/skills/cloud-worker/scripts/cc_cloud.py"
+chmod +x "$REPO_DIR/skills/build/scripts/cc_cloud.py"
 
 link_path() {
   local src="$1"
@@ -36,7 +36,7 @@ link_path() {
 
 remove_legacy_skill_links() {
   local skills_root="$1"
-  for legacy in cloud-build cloud-review; do
+  for legacy in cloud-build cloud-review review t3-worker cloud-worker; do
     local p="$skills_root/$legacy"
     if [[ -L "$p" ]]; then
       rm -f "$p"
@@ -45,34 +45,59 @@ remove_legacy_skill_links() {
   done
 }
 
-ensure_claude_include() {
-  local claude_md="$1"
-  local include_line="$2"
-  if [[ ! -f "$claude_md" ]]; then
-    printf "%s\n" "$include_line" > "$claude_md"
-    echo "Created $claude_md with $include_line"
-  elif ! grep -Fqx "$include_line" "$claude_md"; then
-    printf "\n%s\n" "$include_line" >> "$claude_md"
-    echo "Appended $include_line to $claude_md"
+link_skills() {
+  local dst_dir="$1"
+  mkdir -p "$dst_dir"
+  remove_legacy_skill_links "$dst_dir"
+  for skill_dir in "$REPO_DIR"/skills/*; do
+    [[ -d "$skill_dir" ]] || continue
+    skill_name="$(basename "$skill_dir")"
+    link_path "$skill_dir" "$dst_dir/$skill_name"
+  done
+}
+
+link_agents_md() {
+  local src="$1"
+  local dst="$2"
+  if [[ ! -e "$dst" || ( -f "$dst" && ! -s "$dst" ) ]]; then
+    rm -f "$dst"
+    link_path "$src" "$dst"
+  elif [[ -L "$dst" ]]; then
+    link_path "$src" "$dst"
   else
-    echo "$claude_md already includes $include_line"
+    echo "Note: $dst already has content; include $src manually if desired."
   fi
 }
 
-# 1. Antigravity (native global config)
-link_path "$REPO_DIR" "$HOME/.gemini/config/plugins/sambe"
+# 1. Antigravity (native CLI + T3 Code)
+# T3 Code automatically mirrors ~/.gemini/AGENTS.md and ~/.gemini/config/skills
+# into every Antigravity provider profile (existing and newly created), whereas
+# ~/.gemini/config/plugins is not mirrored.
+link_agents_md "$REPO_DIR/rules/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+link_skills "$HOME/.gemini/config/skills"
 
-# Remove legacy standalone claude-cloud skill if present (now bundled in sambe)
+# Remove legacy standalone claude-cloud skill if present
 if [[ -d "$HOME/.gemini/config/skills/claude-cloud" && ! -L "$HOME/.gemini/config/skills/claude-cloud" ]]; then
   rm -rf "$HOME/.gemini/config/skills/claude-cloud"
   echo "Removed legacy standalone ~/.gemini/config/skills/claude-cloud"
 fi
 
-# 2. T3 Code Antigravity provider configs (if present)
+# Remove legacy sambe plugin symlinks so skills/rules are not double-loaded
+if [[ -L "$HOME/.gemini/config/plugins/sambe" ]]; then
+  rm -f "$HOME/.gemini/config/plugins/sambe"
+  echo "Removed legacy plugin symlink ~/.gemini/config/plugins/sambe"
+fi
 if [[ -d "$HOME/.t3/userdata/providers/antigravity" ]]; then
-  for cfg_dir in "$HOME/.t3/userdata/providers/antigravity"/*/config; do
-    if [[ -d "$cfg_dir" ]]; then
-      link_path "$REPO_DIR" "$cfg_dir/plugins/sambe"
+  for profile_dir in "$HOME/.t3/userdata/providers/antigravity"/*; do
+    [[ -d "$profile_dir/config" ]] || continue
+    # Link AGENTS.md into existing T3 profiles immediately (new profiles mirror ~/.gemini/AGENTS.md on launch)
+    link_agents_md "$HOME/.gemini/AGENTS.md" "$profile_dir/AGENTS.md"
+    if [[ -L "$profile_dir/config/plugins/sambe" ]]; then
+      rm -f "$profile_dir/config/plugins/sambe"
+      echo "Removed legacy T3 plugin symlink $profile_dir/config/plugins/sambe"
+    fi
+    if [[ -d "$profile_dir/config/skills" ]]; then
+      remove_legacy_skill_links "$profile_dir/config/skills"
     fi
   done
 fi
@@ -82,44 +107,34 @@ if [[ "$ANTIGRAVITY_ONLY" == "true" ]]; then
   exit 0
 fi
 
-# 3. Claude Code (if installed)
+# 2. Claude Code (if installed)
 if [[ -d "$HOME/.claude" ]]; then
-  remove_legacy_skill_links "$HOME/.claude/skills"
-  for skill_dir in "$REPO_DIR"/skills/*; do
-    [[ -d "$skill_dir" ]] || continue
-    skill_name="$(basename "$skill_dir")"
-    link_path "$skill_dir" "$HOME/.claude/skills/$skill_name"
-  done
+  link_skills "$HOME/.claude/skills"
 
   claude_md="$HOME/.claude/CLAUDE.md"
-  ensure_claude_include "$claude_md" "@$REPO_DIR/rules/AGENTS.md"
-  if [[ -f "$REPO_DIR/rules/profiles.local.md" ]]; then
-    ensure_claude_include "$claude_md" "@$REPO_DIR/rules/profiles.local.md"
+  include_line="@$REPO_DIR/rules/AGENTS.md"
+  # Remove retired profiles.local.md include if present
+  if [[ -f "$claude_md" ]] && grep -Fq "rules/profiles.local.md" "$claude_md"; then
+    tmp_file="$(mktemp)"
+    grep -Fv "rules/profiles.local.md" "$claude_md" > "$tmp_file" || true
+    mv "$tmp_file" "$claude_md"
+    echo "Removed retired profiles.local.md include from $claude_md"
   fi
-fi
-
-# 4. Codex (if installed)
-if [[ -d "$HOME/.codex" ]]; then
-  remove_legacy_skill_links "$HOME/.codex/skills"
-  for skill_dir in "$REPO_DIR"/skills/*; do
-    [[ -d "$skill_dir" ]] || continue
-    skill_name="$(basename "$skill_dir")"
-    link_path "$skill_dir" "$HOME/.codex/skills/$skill_name"
-  done
-
-  codex_agents="$HOME/.codex/AGENTS.md"
-  if [[ ! -e "$codex_agents" || ( -f "$codex_agents" && ! -s "$codex_agents" ) ]]; then
-    rm -f "$codex_agents"
-    link_path "$REPO_DIR/rules/AGENTS.md" "$codex_agents"
-  elif [[ -L "$codex_agents" ]]; then
-    link_path "$REPO_DIR/rules/AGENTS.md" "$codex_agents"
+  if [[ ! -f "$claude_md" ]]; then
+    printf "%s\n" "$include_line" > "$claude_md"
+    echo "Created $claude_md with $include_line"
+  elif ! grep -Fqx "$include_line" "$claude_md"; then
+    printf "\n%s\n" "$include_line" >> "$claude_md"
+    echo "Appended $include_line to $claude_md"
   else
-    echo "Note: $codex_agents already has content; include $REPO_DIR/rules/AGENTS.md manually if desired."
+    echo "$claude_md already includes $include_line"
   fi
 fi
 
-if [[ ! -f "$REPO_DIR/rules/profiles.local.md" ]]; then
-  echo "Tip: copy $REPO_DIR/rules/profiles.example.md to $REPO_DIR/rules/profiles.local.md to configure per-repo worker backends (gitignored)."
+# 3. Codex (if installed)
+if [[ -d "$HOME/.codex" ]]; then
+  link_skills "$HOME/.codex/skills"
+  link_agents_md "$REPO_DIR/rules/AGENTS.md" "$HOME/.codex/AGENTS.md"
 fi
 
 echo "Done! sambe is installed."

@@ -1,7 +1,7 @@
 ---
 name: evals
 description: >-
-  Use when building eval datasets or designing, baselining, running, and
+  Read BEFORE building eval datasets or designing, baselining, running, and
   iterating on LLM/agent eval suites and benchmarks. Enforces production-driven
   dataset curation, blind-reviewed golden labels, realistic planted defects,
   refrain twins, verified code+LLM grading, production-faithful baselines,
