@@ -1,11 +1,11 @@
 ---
 name: ai-engineering
 description: >-
-  Use when designing, authoring, or refactoring AI features, agent pipelines,
-  system prompts, skills, tool descriptions, or harness context injection.
-  Enforces single-source-of-truth instructions, static cached system prompts,
-  cheap parallel model calls over brittle code heuristics, bottom-up design
-  reviews, and paradigm-shift thinking.
+  Read BEFORE designing, authoring, or refactoring AI features, agent
+  pipelines, system prompts, skills, tool descriptions, or harness context
+  injection. Enforces single-source-of-truth instructions, static cached system
+  prompts, cheap parallel model calls over brittle code heuristics, bottom-up
+  design reviews, and paradigm-shift thinking.
 ---
 
 # AI Engineering (Architecture, Prompts & Agent Systems)

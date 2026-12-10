@@ -1,16 +1,6 @@
----
-name: t3-worker
-description: >-
-  Low-level primitive for running isolated implementation and review workers on
-  the local/host machine via T3 Code `delegate_task` (`isolation: "worktree"`
-  for builders, `"shared"` for read-only reviews). Default model is Opus 5.5
-  (`high` effort by default, `medium` for straightforward tasks). Used directly
-  for single delegated jobs and composed by `build` and `review`.
----
+# T3 Worker (`delegate_task`) — Default Backend Reference
 
-# T3 Worker (`delegate_task`)
-
-Runs isolated child workers directly on the current host machine (e.g. a laptop or remote dev box) using T3 Code's `delegate_task` tool.
+Runs isolated child workers directly on the current host machine (laptop or remote dev box) using T3 Code's `delegate_task` tool. This is the **global default** backend for `build`, `pr`, and `second-opinion`.
 
 ## Defaults
 - **Model:** **Opus 5.5** (`claude-opus-5-5`) by default.
