@@ -17,8 +17,8 @@
 
 | Worker | Model / Effort | Owned Paths (Writable) | Dependencies (Read-Only) | Deliverable | Live Verification Required |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `<worker-1>` | Opus 5.5 / `high` | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run server & prove it works>` |
-| `<worker-2>` | Opus 5.5 / `high` | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run server & prove it works>` |
+| `<worker-1>` | Gemini 4 Neon / `high` | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run server & prove it works>` |
+| `<worker-2>` | Opus 5.5 / `high` *(UI / iOS only)* | `<paths>` | `<shared contracts>` | `<concise deliverable>` | `<how to run app & capture screenshots>` |
 
 ## 5. Non-Negotiable Rules for All Workers
 1. **Zero overlap:** Only edit files within your owned paths above. If a shared contract needs a change, stop and report it rather than editing another worker's area.

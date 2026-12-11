@@ -7,7 +7,7 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 | Situation / Checkpoint | Read Skill |
 | :--- | :--- |
 | Proposing non-trivial architecture (>2 new components/tables/services), diff >250 net LOC, right after applying review fixes, or user asks *"is this messy / can we simplify?"* | **`simplify`** |
-| Implementing a feature or bug fix (single Opus 5.5 coding offload or multi-worker parallel build) | **`build`** |
+| Implementing a feature or bug fix (single coding offload or multi-worker parallel build) | **`build`** |
 | Opening or updating **any** PR, integrating worker branches, or reviewing a branch | **`pr`** |
 | Explaining how a system, bug, or deploy works, or user asks *"bottoms up"* / *"what's this?"* | **`explain`** |
 | Designing or refactoring AI pipelines, prompts, skills, tools, or harness context | **`ai-engineering`** |
@@ -34,10 +34,10 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 - **Foundational work stays with us:** When work is consequential or foundational (DB migrations, core architecture, shared contracts/types/setup that later stages depend on), align on it directly with the user first before fanning out parallel workers.
 
 ## 4. Worker Delegation & Model Split (`build`)
-- **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Opus 5.5** (`high` effort by default; `medium` for straightforward tasks). Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
+- **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Gemini 4 Neon** (`high` `thought_level` by default; `medium` for straightforward tasks). Use **Opus 5.5** (`high` effort; `medium` for straightforward tasks) **only for UI / iOS app work**. Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
 - **Coordinator vs. Worker roles:**
   - **Coordinator (Gemini 4 Neon)** owns open-ended research, root-cause investigation, eval analysis, architecture/planning, live end-to-end verification (server/browser/simulator), and final PR review.
-  - **Opus 5.5 workers** own well-specified, clear-direction implementation tasks in isolated worktrees.
+  - **Workers (Gemini 4 Neon `high` by default; Opus 5.5 only for UI / iOS app work)** own well-specified, clear-direction implementation tasks in isolated worktrees.
   - **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
 
 ## 5. Product & UI Discipline
