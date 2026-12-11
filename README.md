@@ -17,7 +17,7 @@ Defines the core collaboration contract and an explicit **Mandatory Skill Trigge
 
 | Skill | Trigger | What It Does |
 | :--- | :--- | :--- |
-| **`simplify`** | Large design (>2 new components), diff >250 net LOC, right after review fixes, or *"is this messy?"* | Runs a 5-lens architectural simplification audit (challenge premises, unify dual paths, native platform first, cost/roadmap fit, catch review-induced bloat). |
+| **`simplify`** | Large design (>2 new components), diff >250 net LOC, right after review fixes, or *"is this messy?"* | Runs a 6-lens architectural simplification audit (challenge premises, unify dual paths, native platform first, cost/roadmap fit, catch review-induced bloat, surface pre-existing architecture that fights the new requirement as an option for the user). |
 | **`build`** | Implementing a feature or bug fix | Worktree-first implementation orchestrator with **Mode A** (fast single Opus 5.5 coding offload) and **Mode B** (multi-worker parallel builds with `.ai/WORKER_PLAN.md`), plus backend references (`references/t3-worker.md`, `references/cloud-worker.md`). |
 | **`pr`** | Opening/updating any PR, integrating workers, or reviewing a branch | Pre-PR safety/secret/rollout/bloat gate, default parallel cross-model adversarial review (**Sol + Fable**), strict **Fix now** vs **Next steps** triage, post-fix bloat check, and crisp PR descriptions with mandatory live proof & UI screenshots. |
 | **`explain`** | Explaining a system/bug/deploy or *"bottoms up"* / *"what's this?"* | Ground-up first-principles walkthroughs that tag provenance (standard concept vs. custom convention, where it runs, when it triggers) and pair with `visualize` for multi-component topologies. |
