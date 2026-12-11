@@ -12,6 +12,8 @@ description: >-
 
 This is the single canonical workflow for shipping code, integrating worker branches, and reviewing PRs.
 
+Whoever owns the PR runs this workflow end-to-end (including the parallel Sol + Fable reviews via `delegate_task`), whether an interactive agent or an autonomous worker.
+
 ## Step 1: Integrate Worker Branches (Multi-Worker Builds Only)
 If this PR integrates work from delegated workers:
 1. Inspect each worker's committed diff without polluting your tree (`git log` / `git diff <base>..<worker-branch>`, or `cc_cloud.py inspect` / `diff` for cloud workers).
@@ -63,7 +65,7 @@ For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps,
    - **Fix now (in scope):** Real bugs, security/rollout defects, broken requirements, architectural bloat that should be simplified now, forbidden tests, or missing live proof.
    - **Next steps (out of scope):** Nice-to-have refactors, speculative edge cases, or broader follow-ups outside the original ask—capture these in the PR/summary under **Next steps** instead of expanding scope.
 4. **Apply fixes + Post-Fix Bloat Check:**
-   - Fix small findings directly yourself; only spin up an Opus 5.5 worker for substantial rewrites.
+   - Fix small findings directly yourself; only delegate a sub-worker for substantial rewrites.
    - **Re-read the touched files (`simplify` Lens 5)** to confirm the review fixes didn't make the architecture messier—if they did, simplify the boundary before pushing.
    - Re-verify live after applying fixes.
 

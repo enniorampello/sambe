@@ -24,7 +24,7 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 - **Form your own view before consulting other models:** Use `second-opinion` for local read-only cross-model consults (never cloud), either when asked or as a pre-build sanity check on consequential plans.
 
 ## 2. Strict Scope, Minimalism & Automation
-- Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between coordinator and workers.
+- Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between task owner and workers.
 - Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture. Run **`simplify`** whenever a design or diff starts accumulating defensive complexity.
 - **No brittle regex heuristics:** Do not rely on fragile regex or keyword heuristics to parse, classify, or decide semantics on real-world unstructured documents or data. Prefer structured model calls paired with deterministic numerical/structural verification.
 - **Automate human-memory steps:** Never ship a recurring release, sync, or version-bump workflow that depends on a human remembering to run a manual step—wire it into CI or repo scripts.
@@ -35,10 +35,9 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 
 ## 4. Worker Delegation & Model Split (`build`)
 - **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Opus 5.5** (`high` effort by default; `medium` for straightforward tasks). Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
-- **Coordinator vs. Worker roles:**
-  - **Coordinator (Gemini 4 Neon)** owns open-ended research, root-cause investigation, eval analysis, architecture/planning, live end-to-end verification (server/browser/simulator), and final PR review.
-  - **Opus 5.5 workers** own well-specified, clear-direction implementation tasks in isolated worktrees.
-  - **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
+- **End-to-end task ownership:** Any agent that owns a task—interactive, or delegated to deliver a finished change/PR—owns it end-to-end: implementation, live local verification, `simplify`, Sol + Fable review (`pr`), and opening/updating the PR. It may delegate subagents (`delegate_task`) as needed. Leave integration, verification, review, or PR creation to a parent agent only when the brief **explicitly** scopes the task to a narrow implementation-only slice.
+- **Default model split when offloading coding (`build`):** When a Gemini 4 Neon lead offloads well-specified coding slices, it delegates to Opus 5.5 (`t3-worker` default, `high`/`medium`) while keeping research, planning, live verification, and PR review. When Opus 5.5 (or another model) is itself the task owner, it implements directly (or fans out parallel workstreams via `build`) and still owns live verification, Sol + Fable review, and PR creation.
+- **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
 
 ## 5. Product & UI Discipline
 - **No internal jargon in user-facing UI:** Never leak internal engineering terms (e.g., internal service names, `VM`, `Coordinator`, raw enum keys) into user-facing copy.

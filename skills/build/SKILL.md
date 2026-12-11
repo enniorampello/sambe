@@ -4,7 +4,7 @@ description: >-
   Read BEFORE implementing any feature or bug fix—whether offloading a single
   well-specified task to an Opus 5.5 worker in a worktree (default) OR fanning
   out a multi-worker parallel build with `.ai/WORKER_PLAN.md`. Enforces
-  worktree-first isolation, coordinator-owned verification/review, zero
+  worktree-first isolation, task-owner verification/review, zero
   unit/integration/e2e tests, and handoff to `pr`.
 ---
 
@@ -24,7 +24,7 @@ Read the matching backend reference before launching workers:
   - The task is open-ended research, root-cause investigation, eval analysis, or iterative experimentation.
   - The user wants hands-on, component-by-component interactive UI/UX iteration.
   - The change is a tiny quick edit (<~30 lines) where spawning a worker adds pure overhead.
-- **Otherwise, delegate coding to Opus 5.5 (`high` effort default; `medium` for straightforward tasks)** while **you (the coordinator) keep**:
+- **Otherwise, delegate coding to Opus 5.5 (`high` effort default; `medium` for straightforward tasks)** while **you (the task owner) keep**:
   1. Exploration, architecture, and planning (use `second-opinion` for a quick Fable/Carbon/Sol critique before coding on consequential designs).
   2. Live end-to-end verification (running the real server, browser, mobile simulator, or real agent loop).
   3. Final diff audit, complexity check (`simplify`), dual-model review, and PR creation (`pr`).
@@ -39,7 +39,8 @@ Use this for standard features and bug fixes that fit cleanly in one worker with
 2. **Brief the Opus 5.5 worker strictly:**
    - Exact goal, files/surfaces in scope, explicit non-goals, and any locked contracts/decisions.
    - Architecture discipline: favor deleting/restructuring over defensive edge-case patches; no brittle regex heuristics; no internal jargon in user-facing UI.
-   - **Hard verification rule:** **NEVER** run or create unit/integration/e2e tests; typecheck and verify live locally (note whether coordinator will handle Simulator/Playwright screenshots after integration).
+   - **Hard verification rule:** **NEVER** run or create unit/integration/e2e tests; typecheck and verify live locally (note whether the task owner will handle Simulator/Playwright screenshots after integration).
+   - **State the narrow-slice contract explicitly:** *"You are an implementation-only slice; commit on your worktree branch and return—I will handle live verification, Sol + Fable review, and PR opening."*
    - Commit cleanly on the worktree branch and report: branch name, HEAD commit SHA, files changed, observed verification results, and open questions.
 3. **Wait reactively** (never poll `task_status` or sleep).
 4. **Integrate, verify live, and hand off to `pr`** (cherry-pick/merge the worker commit into your feature branch, run live verification + capture any required screenshots yourself, run `simplify` if diff is large, then follow `pr`).

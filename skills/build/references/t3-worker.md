@@ -31,7 +31,7 @@ Call `delegate_task`:
   2. Read `.ai/WORKER_PLAN.md` (when present) and stay strictly within your assigned paths/scope; favor deleting and restructuring over edge-case patches.
   3. **NEVER** run existing unit, integration, or end-to-end tests, and **NEVER** write new unit, integration, or end-to-end tests.
   4. **MUST** typecheck, spin up the real system/server locally, exercise the change directly, and report concrete observed proof (live before/after bug repro, real perf measurements/query plans, saved browser screenshots for any UI change — required for both the PR description and final user summary — or live agent runs + affected evals when evals exist).
-  5. Commit your changes on your worktree branch and return: branch name, HEAD commit SHA, files changed, observed verification proof, and any open questions. Do not open or watch PRs unless explicitly asked (delegated children never watch PRs).
+  5. Commit your changes on your worktree branch and return: branch name, HEAD commit SHA, files changed, observed verification proof, and any open questions. As an implementation-slice worker launched by `build`, do not open or watch PRs unless explicitly asked (delegated children never watch PRs).
 
 Keep each returned `taskId` (and child thread link) for reference.
 
@@ -44,10 +44,10 @@ Keep each returned `taskId` (and child thread link) for reference.
 ## 4. Inspecting & Integrating Worktree Output
 
 - Inspect the worker's committed diff against your base branch directly with `git log` / `git diff <base-branch>..<worker-branch>`.
-- Merge or cherry-pick approved commits into `<base-integration-branch>`, verify the integrated system live, delete `.ai/WORKER_PLAN.md`, and open the PR with proof from the coordinator thread.
+- Merge or cherry-pick approved commits into `<base-integration-branch>`, verify the integrated system live, delete `.ai/WORKER_PLAN.md`, and open the PR with proof from the task owner's thread (implementation-slice workers launched by `build` never open it).
 
 ## 5. Fresh Review Workers
 
-- Every independent review or re-check MUST be a **new** `delegate_task` (`role: "review"`, `isolation: "shared"`, Opus 5.5 `high` effort)—**never** reuse the builder's child thread via `t3_thread_send`.
+- Every independent review or re-check MUST be a **new** `delegate_task` (`role: "review"`, `isolation: "shared"`; models per [`pr/SKILL.md`](../../pr/SKILL.md) Step 4: Sol + Fable)—**never** reuse the builder's child thread via `t3_thread_send`.
 - Explicitly instruct review workers: read-only, do not edit files, do not run tests, and return concise severity-tagged findings.
 - Fix small review findings yourself; only launch a new implementation delegate for substantial changes.
