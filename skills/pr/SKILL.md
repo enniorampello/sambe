@@ -52,6 +52,7 @@ For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps,
 2. **Brief both reviewers strictly:**
    - Provide exact branch, base branch/commit, original requirements, and explicit non-goals.
    - Instruct: **Read-only review only—do not edit files, do not run tests, do not spawn subagents.**
+   - Instruct them to **read every `AGENTS.md` / `CLAUDE.md` in the touched directories and their parent subsystem folders**, and to flag any violation of a documented repo invariant as a blocking (`[P0]`/`[P1]`) finding.
    - Ask for severity-tagged findings (`[P0]`/`[P1]`/`[P2]`/`[nit]`) covering:
      1. Real bugs, regressions, security/secret leaks, or rollout/migration hazards
      2. Scope creep or unrequested code

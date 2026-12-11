@@ -22,6 +22,7 @@ Apply these rules whenever you design, build, or refactor AI pipelines, prompts,
 
 - System prompts and skills state **only what always holds**. Keep the system prompt byte-identical from turn to turn so prompt caching stays intact.
 - Anything true only in a specific situation (e.g., an active import, documents being processed, a sub-agent finishing, transient UI or app events) must reach the agent **in a message when it happens** (a note attached to the message or an app event)—never by injecting dynamic state into a system prompt or a skill.
+- **Keep base prompts universal across audiences; gate capability-specific instructions.** A base system prompt shipped to every user states only what holds for all of them. Domain- or feature-specific instructions (e.g., coding or PR rules) belong behind the capability itself—in its skill, tool description, or a message loaded only when that capability is enabled or invoked—never leaked into every user's prompt.
 
 ## 3. Cheap Parallel Model Calls Over Brittle Code
 
