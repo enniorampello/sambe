@@ -48,6 +48,6 @@ Keep each returned `taskId` (and child thread link) for reference.
 
 ## 5. Fresh Review Workers
 
-- Every independent review or re-check MUST be a **new** `delegate_task` (`role: "review"`, `isolation: "shared"`; models per [`pr/SKILL.md`](../../pr/SKILL.md) Step 4: Sol + Fable)—**never** reuse the builder's child thread via `t3_thread_send`.
+- Every independent review or re-check MUST be a **new** `delegate_task` (`role: "review"`, `isolation: "shared"`; models per [`pr/SKILL.md`](../../pr/SKILL.md) Step 4)—**never** reuse the builder's child thread via `t3_thread_send`.
 - Explicitly instruct review workers: read-only, do not edit files, do not run tests, and return concise severity-tagged findings.
 - Fix small review findings yourself; only launch a new implementation delegate for substantial changes.

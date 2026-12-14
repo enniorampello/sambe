@@ -3,8 +3,8 @@ name: pr
 description: >-
   Read BEFORE opening or significantly updating ANY pull request (single-agent
   or multi-worker), when integrating completed worker branches, or whenever
-  reviewing a branch/PR. Enforces pre-PR security/rollout/bloat gates, default
-  parallel cross-model review (Sol + Fable), scope triage, live proof, and
+  reviewing a branch/PR. Enforces pre-PR security/rollout/bloat gates,
+  reviewer selection, scope triage, live proof, and
   mandatory UI screenshots in both the PR description and final summary.
 ---
 
@@ -12,7 +12,7 @@ description: >-
 
 This is the single canonical workflow for shipping code, integrating worker branches, and reviewing PRs.
 
-Whoever owns the PR runs this workflow end-to-end (including the parallel Sol + Fable reviews via `delegate_task`), whether an interactive agent or an autonomous worker.
+Whoever owns the PR runs this workflow end-to-end, whether an interactive agent or an autonomous worker.
 
 ## Step 1: Integrate Worker Branches (Multi-Worker Builds Only)
 If this PR integrates work from delegated workers:
@@ -45,13 +45,12 @@ Verify the real system locally (never unit/integration/e2e test suites) and prep
   - *Pragmatic exception:* Skip browser-testing screenshots for pure internal admin dashboards unless explicitly requested.
 - **Prompt / agent / harness / tool change:** Run a **real end-to-end agent execution** (not just mocked unit calls) on concrete inputs, report observed tool calls/outputs, and run affected **evals** if they exist.
 
-## Step 4: Default Dual-Model Adversarial Review (Non-Trivial PRs)
+## Step 4: Adversarial Review (Non-Trivial PRs)
 For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps, or docs-only edits):
-1. **Launch two fresh, independent, read-only reviewers in parallel** using `delegate_task` (`role: "review"`, `isolation: "shared"`, `mode: "async"`):
-   - **Reviewer 1:** `gpt-6.2-sol` (`high` reasoning effort)
-   - **Reviewer 2:** `claude-fable-5-2` (`high` effort)
-   - *(Call `orchestrator_capabilities` once per thread if not already called. If one of those models is unavailable, substitute the strongest available cross-family model and state which models reviewed. Never reuse a builder thread via `t3_thread_send`.)*
-2. **Brief both reviewers strictly:**
+1. **Use Sol alone by default** (`gpt-6.2-sol`, `high` reasoning effort). Only add Fable (`claude-fable-5-2`, `high` effort) in parallel when the user explicitly asks for Fable on this PR.
+   - Call `orchestrator_capabilities` before the first delegation in a thread. Report any unavailable reviewer without substituting another model.
+   - Launch a fresh, independent `delegate_task` for each review or re-check (`role: "review"`, `isolation: "shared"`, `mode: "async"`). Never reuse a builder thread via `t3_thread_send`.
+2. **Brief each reviewer:**
    - Provide exact branch, base branch/commit, original requirements, and explicit non-goals.
    - Instruct: **Read-only review only—do not edit files, do not run tests, do not spawn subagents.**
    - Instruct them to **read every `AGENTS.md` / `CLAUDE.md` in the touched directories and their parent subsystem folders**, and to flag any violation of a documented repo invariant as a blocking (`[P0]`/`[P1]`) finding.
@@ -61,7 +60,7 @@ For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps,
      3. Over-engineered abstractions or edge-case band-aids that should be deleted/simplified
      4. Any forbidden unit/integration/e2e tests
      5. Gaps in live verification proof
-3. **Wait for both reviews to complete**, then apply the **Mandatory Scope-Triage Gate**:
+3. **Wait for all launched reviews to complete**, then apply the **Mandatory Scope-Triage Gate**:
    - **Fix now (in scope):** Real bugs, security/rollout defects, broken requirements, architectural bloat that should be simplified now, forbidden tests, or missing live proof.
    - **Next steps (out of scope):** Nice-to-have refactors, speculative edge cases, or broader follow-ups outside the original ask—capture these in the PR/summary under **Next steps** instead of expanding scope.
 4. **Apply fixes + Post-Fix Bloat Check:**
@@ -73,6 +72,6 @@ For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps,
 Every PR description MUST follow this clean structure (scannable in 30 seconds, zero fluff):
 - **Summary:** 2–5 tight bullets of *what* changed and *why* (including key architectural decisions).
 - **Verified locally:** Concrete observed proof (before/after repro, perf table, real agent trace/evals, and embedded screenshots for UI changes).
-- **Review & triage (when reviewed):** 1–3 bullets noting key Sol + Fable catches fixed and any deferred items under **Next steps**.
+- **Review & triage (when reviewed):** 1–3 bullets covering who reviewed, what was fixed, and any deferred items under **Next steps**.
 
 Push the branch, open/update the PR, link it (`link_pull_request` / `pull_request_create`), and report the PR URL, head SHA, verification summary (with UI screenshots inline when applicable), and any **Next steps**.

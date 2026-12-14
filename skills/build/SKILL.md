@@ -25,9 +25,9 @@ Read the matching backend reference before launching workers:
   - The user wants hands-on, component-by-component interactive UI/UX iteration.
   - The change is a tiny quick edit (<~30 lines) where spawning a worker adds pure overhead.
 - **Otherwise, delegate coding to Opus 5.5 (`high` effort default; `medium` for straightforward tasks)** while **you (the task owner) keep**:
-  1. Exploration, architecture, and planning (use `second-opinion` for a quick Fable/Carbon/Sol critique before coding on consequential designs).
+  1. Exploration, architecture, and planning (follow the `second-opinion` trigger in `AGENTS.md`).
   2. Live end-to-end verification (running the real server, browser, mobile simulator, or real agent loop).
-  3. Final diff audit, complexity check (`simplify`), dual-model review, and PR creation (`pr`).
+  3. Final diff audit, complexity check (`simplify`), PR review, and PR creation (`pr`).
 
 ---
 
@@ -40,7 +40,7 @@ Use this for standard features and bug fixes that fit cleanly in one worker with
    - Exact goal, files/surfaces in scope, explicit non-goals, and any locked contracts/decisions.
    - Architecture discipline: favor deleting/restructuring over defensive edge-case patches; no brittle regex heuristics; no internal jargon in user-facing UI.
    - **Hard verification rule:** **NEVER** run or create unit/integration/e2e tests; typecheck and verify live locally (note whether the task owner will handle Simulator/Playwright screenshots after integration).
-   - **State the narrow-slice contract explicitly:** *"You are an implementation-only slice; commit on your worktree branch and return—I will handle live verification, Sol + Fable review, and PR opening."*
+   - **State the narrow-slice contract explicitly:** *"You are an implementation-only slice; commit on your worktree branch and return—I will handle live verification, PR review, and PR opening."*
    - Commit cleanly on the worktree branch and report: branch name, HEAD commit SHA, files changed, observed verification results, and open questions.
 3. **Wait reactively** (never poll `task_status` or sleep).
 4. **Integrate, verify live, and hand off to `pr`** (cherry-pick/merge the worker commit into your feature branch, run live verification + capture any required screenshots yourself, run `simplify` if diff is large, then follow `pr`).
@@ -68,4 +68,4 @@ Before fanning out, land any consequential foundation directly with the user fir
 - Launch one Opus 5.5 worker per workstream via the active backend (`t3-worker` default, `cloud-worker` only if requested), instructing every worker to read `.ai/WORKER_PLAN.md` first, obey file ownership, write zero tests, verify live, and commit cleanly.
 - Report launched worker handles (child thread links / task IDs, or cloud session URLs) to the user.
 - Wait reactively (`t3-worker`) or via background `cc_cloud.py wait` (`cloud-worker`); cancel/steer off-track workers promptly.
-- Once workers finish, switch to **`pr`** to inspect diffs, strip `.ai/WORKER_PLAN.md`, verify live, run Sol + Fable review, and open the PR with proof.
+- Once workers finish, switch to **`pr`** to inspect diffs, strip `.ai/WORKER_PLAN.md`, verify live, run PR review, and open the PR with proof.

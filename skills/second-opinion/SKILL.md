@@ -2,10 +2,8 @@
 name: second-opinion
 description: >-
   Read whenever the user asks for another model's opinion (e.g. "ask fable",
-  "ask sol", "ask carbon", "get <model>'s take") OR before implementing a
-  consequential architectural plan (multi-service changes, auth/secrets, new
-  infra, migrations) where a fast local cross-model sanity check prevents
-  costly rework. Never runs in Anthropic Cloud.
+  "ask sol", "ask carbon"). Models other than Astra also consult before
+  implementing consequential architectural plans. Never runs in Anthropic Cloud.
 ---
 
 # Second Opinion (Local Cross-Model Consult)
@@ -14,7 +12,7 @@ Run fast, read-only local `delegate_task` consults on other model families to st
 
 ## When to Use
 1. **Explicit user request:** `"ask fable"`, `"ask sol"`, `"ask carbon"`, `"get fable and sol's take"`, etc.
-2. **Proactive pre-build plan critique:** Before starting implementation on a consequential design (new infra, auth/secret boundaries, multi-service contracts, data migrations, or major refactors), run a quick consult (or two in parallel across model families, e.g., **Fable + Sol** or **Fable + Carbon**) to stress-test the plan while changes are still free.
+2. **Automatic architecture consults:** Astra skips these. Other models consult before implementing consequential designs (new infrastructure, auth or secret boundaries, multi-service contracts, data migrations, or major refactors). Run one consult or two in parallel across model families.
 
 ## Steps
 
