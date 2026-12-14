@@ -36,9 +36,12 @@ link_path() {
 
 remove_legacy_skill_links() {
   local skills_root="$1"
-  for legacy in cloud-build cloud-review review t3-worker cloud-worker; do
+  for legacy in cloud-build cloud-review review t3-worker cloud-worker explain; do
     local p="$skills_root/$legacy"
     if [[ -L "$p" ]]; then
+      if [[ "$legacy" == explain && "$(readlink "$p")" != "$REPO_DIR/skills/explain" ]]; then
+        continue
+      fi
       rm -f "$p"
       echo "Removed legacy skill symlink $p"
     fi
