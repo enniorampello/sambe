@@ -36,6 +36,10 @@ link_path() {
 
 remove_legacy_skill_links() {
   local skills_root="$1"
+  local old_evals="$skills_root/evals"
+  if [[ -L "$old_evals" && "$(readlink "$old_evals")" == "$REPO_DIR/skills/evals" ]]; then
+    rm -f "$old_evals"
+  fi
   for legacy in cloud-build cloud-review review t3-worker cloud-worker; do
     local p="$skills_root/$legacy"
     if [[ -L "$p" ]]; then

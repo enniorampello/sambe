@@ -38,4 +38,4 @@ Apply these rules whenever you design, build, or refactor AI pipelines, prompts,
 
 ## 5. Verification & Iteration
 
-- Verify prompt, pipeline, and harness changes live on concrete inputs and real eval tasks—follow the **`evals`** skill for production-faithful baselines, one-issue-at-a-time iteration, holdout checks, and comparing at least two approaches on the critical part.
+- Verify prompt, pipeline, and harness changes on concrete inputs using the real system. Report what ran, what changed and what remains unverified.

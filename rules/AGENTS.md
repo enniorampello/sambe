@@ -11,7 +11,6 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 | Opening or updating **any** PR, integrating worker branches, or reviewing a branch | **`pr`** |
 | Explaining how a system, bug, or deploy works, or user asks *"bottoms up"* / *"what's this?"* | **`explain`** |
 | Designing or refactoring AI pipelines, prompts, skills, tools, or harness context | **`ai-engineering`** |
-| Building, baselining, running, or iterating on eval datasets or benchmarks | **`evals`** |
 | Producing a system/architecture diagram or visually comparing UI layout options before coding | **`visualize`** |
 | Building or redesigning desktop web apps or landing pages | **`studio-web-craft`** |
 | User asks for another model's take (`"ask fable"`, `"ask sol"`, `"ask carbon"`) OR before implementing a consequential architectural plan | **`second-opinion`** |
