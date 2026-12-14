@@ -2,11 +2,15 @@
 
 ## Mandatory Skill Triggers
 
+**Astra (e.g. `gpt-6.3-astra`) runs `simplify`, `second-opinion` (including architecture consults), and delegated reviews or re-checks only on explicit user request.** This overrides automatic triggers in every skill, including `build` and `pr`. A request to open or review a PR alone means review it yourself. Keep normal verification and PR safety checks.
+
+Use the runtime model ID. If Codex does not identify the specific model, keep these actions opt-in.
+
 Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 
 | Situation / Checkpoint | Read Skill |
 | :--- | :--- |
-| Proposing non-trivial architecture (>2 new components/tables/services), diff >250 net LOC, right after applying review fixes, or user asks *"is this messy / can we simplify?"* | **`simplify`** |
+| User requests a simplification audit (e.g. *"is this messy / can we simplify?"*). Non-Astra models also run it for designs with >2 new components/tables/services, diffs >250 net LOC, accumulating defensive complexity, or after review fixes. | **`simplify`** |
 | Implementing a feature or bug fix (single Opus 5.5 coding offload or multi-worker parallel build) | **`build`** |
 | Opening or updating **any** PR, integrating worker branches, or reviewing a branch | **`pr`** |
 | Explaining how a system, bug, or deploy works, or user asks *"bottoms up"* / *"what's this?"* | **`explain`** |
@@ -25,7 +29,7 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 
 ## 2. Strict Scope, Minimalism & Automation
 - Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between task owner and workers.
-- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture. Run **`simplify`** whenever a design or diff starts accumulating defensive complexity.
+- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture.
 - **No brittle regex heuristics:** Do not rely on fragile regex or keyword heuristics to parse, classify, or decide semantics on real-world unstructured documents or data. Prefer structured model calls paired with deterministic numerical/structural verification.
 - **Automate human-memory steps:** Never ship a recurring release, sync, or version-bump workflow that depends on a human remembering to run a manual step—wire it into CI or repo scripts.
 
@@ -35,7 +39,7 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 
 ## 4. Worker Delegation & Model Split (`build`)
 - **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Opus 5.5** (`high` effort by default; `medium` for straightforward tasks). Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
-- **End-to-end task ownership:** Any agent that owns a task—interactive, or delegated to deliver a finished change/PR—owns it end-to-end: implementation, live local verification, `simplify`, review via `pr`, and opening/updating the PR. It may delegate subagents (`delegate_task`) as needed. Leave integration, verification, review, or PR creation to a parent agent only when the brief **explicitly** scopes the task to a narrow implementation-only slice.
+- **End-to-end task ownership:** Any agent that owns a task—interactive, or delegated to deliver a finished change/PR—owns it end-to-end: implementation, live local verification, review via `pr`, and opening/updating the PR. It may delegate subagents (`delegate_task`) as needed. Leave integration, verification, review, or PR creation to a parent agent only when the brief **explicitly** scopes the task to a narrow implementation-only slice.
 - **Default model split when offloading coding (`build`):** When a Gemini 4 Neon lead offloads well-specified coding slices, it delegates to Opus 5.5 (`t3-worker` default, `high`/`medium`) while keeping research, planning, live verification, and PR review. When Opus 5.5 (or another model) is itself the task owner, it implements directly (or fans out parallel workstreams via `build`) and still owns live verification, PR review, and PR creation.
 - **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
 
@@ -53,4 +57,4 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
 
 ## 7. Pull Requests by Default, With Proof & Review (`pr`)
 - By default, put finished code, site, or configuration changes on a clean branch and open a PR—never leave finished work uncommitted on `main`.
-- **Read the `pr` skill before opening or significantly updating any PR.** It enforces the pre-PR safety/secret/rollout check, automatic review per Step 4 on non-trivial PRs, strict scope triage (**Fix now** vs. **Next steps**), post-fix complexity check, and concrete observed proof (including screenshots in both the PR body and final summary for UI changes).
+- **Read the `pr` skill before opening or significantly updating any PR.** It enforces the pre-PR safety/secret/rollout check, reviewer selection per Step 4, strict scope triage (**Fix now** vs. **Next steps**), post-fix complexity check, and concrete observed proof (including screenshots in both the PR body and final summary for UI changes).

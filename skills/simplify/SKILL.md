@@ -1,7 +1,8 @@
 ---
 name: simplify
 description: >-
-  Read BEFORE finalizing a design with >2 new abstractions/services/tables,
+  On Astra, read only when the user asks for simplification or a complexity audit.
+  Other models also read BEFORE finalizing a design with >2 new abstractions/services/tables,
   BEFORE opening a PR with >250 net added lines, RIGHT AFTER applying a round
   of code-review fixes (to catch reviewer-induced bloat), or whenever the user
   asks "is this messy?", "can we simplify?", "are we over-engineering?", or
@@ -12,7 +13,9 @@ description: >-
 
 Use this skill to catch unnecessary machinery early—before it hardens into permanent maintenance drag. Code additions and review-fix rounds naturally accumulate defensive branches, dual schemas, and wrapper layers; this audit forces a clean structural step-back.
 
-## When to Trigger Automatically
+## When to Use
+Astra uses only the explicit user cue in item 4. Other models use all four triggers.
+
 1. **Design stage:** Your proposal introduces >2 new services, tables, proxies, or custom abstractions.
 2. **Pre-PR diff check:** Your branch adds >250 net LOC or spans multiple layers with glue/translation code.
 3. **Post-review bloat check:** You just finished applying review findings that added edge-case handlers, fallbacks, or validation scaffolding.

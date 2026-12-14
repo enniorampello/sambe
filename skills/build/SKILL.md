@@ -27,7 +27,7 @@ Read the matching backend reference before launching workers:
 - **Otherwise, delegate coding to Opus 5.5 (`high` effort default; `medium` for straightforward tasks)** while **you (the task owner) keep**:
   1. Exploration, architecture, and planning (follow the `second-opinion` trigger in `AGENTS.md`).
   2. Live end-to-end verification (running the real server, browser, mobile simulator, or real agent loop).
-  3. Final diff audit, complexity check (`simplify`), PR review, and PR creation (`pr`).
+  3. Final diff audit, PR review, and PR creation following `pr`.
 
 ---
 
@@ -43,7 +43,7 @@ Use this for standard features and bug fixes that fit cleanly in one worker with
    - **State the narrow-slice contract explicitly:** *"You are an implementation-only slice; commit on your worktree branch and return—I will handle live verification, PR review, and PR opening."*
    - Commit cleanly on the worktree branch and report: branch name, HEAD commit SHA, files changed, observed verification results, and open questions.
 3. **Wait reactively** (never poll `task_status` or sleep).
-4. **Integrate, verify live, and hand off to `pr`** (cherry-pick/merge the worker commit into your feature branch, run live verification + capture any required screenshots yourself, run `simplify` if diff is large, then follow `pr`).
+4. **Integrate, verify live, and hand off to `pr`** (cherry-pick/merge the worker commit into your feature branch, run live verification + capture any required screenshots yourself, then follow `pr`).
 
 ---
 

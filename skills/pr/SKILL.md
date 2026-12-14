@@ -25,7 +25,7 @@ If this PR integrates work from delegated workers:
 
 ## Step 2: Pre-PR Safety, Security & Complexity Gate (All PRs)
 Before opening the PR, audit the full diff against these 5 checks:
-1. **Complexity check (`simplify`):** If the diff adds >250 net LOC or touches multiple layers, run the `simplify` lenses first—collapse dual paths and cut unnecessary glue before asking reviewers to read it.
+1. **Complexity check:** Look for duplicate paths and unnecessary glue. For diffs over 250 net LOC or spanning multiple layers, non-Astra models also run `simplify`.
 2. **Secret & trust-boundary isolation:** If the PR touches credentials, tokens, OAuth grants, SQL/shell execution, or untrusted external inputs, verify untrusted agents/prompts cannot read raw secrets or execute destructive/unintended actions.
 3. **Rollout, migration & flag safety:**
    - Can code deploy before its DB migration applies? (Keep migrations in a separate PR if repo conventions require it.)
@@ -46,8 +46,10 @@ Verify the real system locally (never unit/integration/e2e test suites) and prep
 - **Prompt / agent / harness / tool change:** Run a **real end-to-end agent execution** (not just mocked unit calls) on concrete inputs, report observed tool calls/outputs, and run affected **evals** if they exist.
 
 ## Step 4: Adversarial Review (Non-Trivial PRs)
-For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps, or docs-only edits):
-1. **Use Sol alone by default** (`gpt-6.2-sol`, `high` reasoning effort). Only add Fable (`claude-fable-5-2`, `high` effort) in parallel when the user explicitly asks for Fable on this PR.
+1. **Select reviewers before delegating.**
+   - **Astra:** Review the diff yourself. Unless the user explicitly requests an external review or re-check, go directly to scope triage in item 3. If they name reviewers, launch only those reviewers.
+   - **Other models:** Request review automatically for non-trivial PRs (skip tiny typos, one-line config/version bumps, and docs-only edits).
+   - For delegated reviews, default to Sol (`gpt-6.2-sol`, `high` reasoning effort). Include Fable (`claude-fable-5-2`, `high` effort) only on explicit request.
    - Call `orchestrator_capabilities` before the first delegation in a thread. Report any unavailable reviewer without substituting another model.
    - Launch a fresh, independent `delegate_task` for each review or re-check (`role: "review"`, `isolation: "shared"`, `mode: "async"`). Never reuse a builder thread via `t3_thread_send`.
 2. **Brief each reviewer:**
@@ -65,7 +67,7 @@ For every non-trivial PR (skip only for tiny typos, 1-line config/version bumps,
    - **Next steps (out of scope):** Nice-to-have refactors, speculative edge cases, or broader follow-ups outside the original ask—capture these in the PR/summary under **Next steps** instead of expanding scope.
 4. **Apply fixes + Post-Fix Bloat Check:**
    - Fix small findings directly yourself; only delegate a sub-worker for substantial rewrites.
-   - **Re-read the touched files (`simplify` Lens 5)** to confirm the review fixes didn't make the architecture messier—if they did, simplify the boundary before pushing.
+   - **Re-read the touched files** to confirm the review fixes didn't make the architecture messier—if they did, simplify the boundary before pushing.
    - Re-verify live after applying fixes.
 
 ## Step 5: Write a Crisp, High-Signal PR Description & Open PR
