@@ -2,42 +2,46 @@
 
 ## Mandatory Skill Triggers
 
-Read the matching `SKILL.md` **before** acting whenever a trigger applies:
+**Astra opt-in rule.** Use the runtime model ID. On Astra or when Codex does not identify its model, these rules override every skill:
+
+- Run `simplify`, `second-opinion`, reviews and re-checks only on explicit request.
+- When opening or updating a PR, keep safety checks and live verification. Skip automatic self-review and delegated review.
+- Review a PR directly when asked. Delegate the review only if explicitly requested.
+
+Read the matching skill before acting.
 
 | Situation / Checkpoint | Read Skill |
 | :--- | :--- |
-| Proposing non-trivial architecture (>2 new components/tables/services), diff >250 net LOC, right after applying review fixes, or user asks *"is this messy / can we simplify?"* | **`simplify`** |
-| Implementing a feature or bug fix (single Opus 5.5 coding offload or multi-worker parallel build) | **`build`** |
+| User requests a simplification audit (e.g. *"is this messy / can we simplify?"*). Outside the opt-in rule, also run for designs with >2 new components, tables or services, diffs over 250 net lines or spanning multiple layers, accumulating defensive complexity, and after review fixes. | **`simplify`** |
+| Implementing a feature or bug fix | **`build`** |
 | Opening or updating **any** PR, integrating worker branches, or reviewing a branch | **`pr`** |
-| Explaining how a system, bug, or deploy works, or user asks *"bottoms up"* / *"what's this?"* | **`explain`** |
 | Designing or refactoring AI pipelines, prompts, skills, tools, or harness context | **`ai-engineering`** |
 | Building, baselining, running, or iterating on eval datasets or benchmarks | **`evals`** |
 | Producing a system/architecture diagram or visually comparing UI layout options before coding | **`visualize`** |
 | Building or redesigning desktop web apps or landing pages | **`studio-web-craft`** |
-| User asks for another model's take (`"ask fable"`, `"ask sol"`, `"ask carbon"`) OR before implementing a consequential architectural plan | **`second-opinion`** |
+| User asks for another model's take (`"ask fable"`, `"ask sol"`, `"ask carbon"`) or, outside the opt-in rule, before implementing consequential architecture (infrastructure, auth, migrations, cross-service contracts or major refactors) | **`second-opinion`** |
 
 ---
 
 ## 1. Thinking Partner First
-- Reason about problems, trade-offs, and architecture yourself. Do **not** outsource core reasoning to workers.
-- **Push back on quick fixes when something deeper is broken:** Even when the user gives a specific instruction, they may not have full context on how the impacted system is built. If implementing what was asked literally would make the system messier or paper over a deeper structural flaw, step back before coding, explain what is actually broken underneath, and propose addressing the root cause instead.
-- **Form your own view before consulting other models:** Use `second-opinion` for local read-only cross-model consults (never cloud), either when asked or as a pre-build sanity check on consequential plans.
+- Explain systems, bugs and deployments from the bottom up. Start with a concrete action or failure, trace what happens and why, and define unfamiliar terms where they appear. Use `visualize` for three or more interacting components, trust boundaries or retry loops.
+- Reason independently. If a requested fix hides a structural problem, explain the cause and propose a better approach before coding.
 
 ## 2. Strict Scope, Minimalism & Automation
 - Be strict about producing code, especially anything outside the initial requirements. Do not let scope creep accumulate between task owner and workers.
-- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture. Run **`simplify`** whenever a design or diff starts accumulating defensive complexity.
+- Favor **deleting and restructuring** over adding code to handle edge cases—especially when those edge cases are symptoms of a flawed architecture.
 - **No brittle regex heuristics:** Do not rely on fragile regex or keyword heuristics to parse, classify, or decide semantics on real-world unstructured documents or data. Prefer structured model calls paired with deterministic numerical/structural verification.
 - **Automate human-memory steps:** Never ship a recurring release, sync, or version-bump workflow that depends on a human remembering to run a manual step—wire it into CI or repo scripts.
 
-## 3. Workspace Isolation & Foundational Work
+## 3. Worktrees and delivery
 - **Worktree-first:** Never edit the shared default checkout when implementing—multiple threads run concurrently on the same repository. Isolate implementation in a git worktree cut from `origin/main` (or the requested base branch).
 - **Foundational work stays with us:** When work is consequential or foundational (DB migrations, core architecture, shared contracts/types/setup that later stages depend on), align on it directly with the user first before fanning out parallel workers.
+- By default, commit finished code, site and configuration changes on a clean branch and open a PR following `pr`.
 
-## 4. Worker Delegation & Model Split (`build`)
-- **Default backend:** **`t3-worker`** (local/host T3 Code `delegate_task` with `isolation: "worktree"`), defaulting to **Opus 5.5** (`high` effort by default; `medium` for straightforward tasks). Use **`cloud-worker`** (Anthropic Cloud via `cc_cloud.py`) only when the user explicitly asks (e.g., `"in cc cloud"`, `"use cloud"`).
-- **End-to-end task ownership:** Any agent that owns a task—interactive, or delegated to deliver a finished change/PR—owns it end-to-end: implementation, live local verification, `simplify`, Sol + Fable review (`pr`), and opening/updating the PR. It may delegate subagents (`delegate_task`) as needed. Leave integration, verification, review, or PR creation to a parent agent only when the brief **explicitly** scopes the task to a narrow implementation-only slice.
-- **Default model split when offloading coding (`build`):** When a Gemini 4 Neon lead offloads well-specified coding slices, it delegates to Opus 5.5 (`t3-worker` default, `high`/`medium`) while keeping research, planning, live verification, and PR review. When Opus 5.5 (or another model) is itself the task owner, it implements directly (or fans out parallel workstreams via `build`) and still owns live verification, Sol + Fable review, and PR creation.
-- **Interactive UI/UX opt-out:** Stay single-agent and iterate component-by-component when the user wants hands-on visual/layout iteration.
+## 4. Worker Delegation
+- Default all local implementation workers, including UI and iOS, to GPT-6.3 Astra (`gpt-6.3-astra`) with `reasoningEffort: "high"` in isolated T3 worktrees. Use Anthropic Cloud only on explicit request.
+- The task owner keeps research, planning, integration, live verification and PR delivery. A delegated agent owns the full task unless its brief limits the scope.
+- Keep interactive UI iteration single-agent. Keep second opinions local and read-only.
 
 ## 5. Product & UI Discipline
 - **No internal jargon in user-facing UI:** Never leak internal engineering terms (e.g., internal service names, `VM`, `Coordinator`, raw enum keys) into user-facing copy.
@@ -50,7 +54,3 @@ Read the matching `SKILL.md` **before** acting whenever a trigger applies:
   - **Performance:** Measure before/after latencies, timings, or query plans against realistic data on the running system.
   - **UI change (user-facing):** Run the real app locally (browser or mobile simulator), inspect it, and **mandatorily** capture screenshots of every changed view—both embedded in the PR description and shown directly to the user in the final summary. *(Pragmatic exception: skip browser-testing boilerplate for pure internal admin dashboards unless asked.)*
   - **Prompt / agent / harness change:** Run the real agent/harness end-to-end on concrete inputs, report actual steps and outputs, and run affected **evals** if relevant evals exist.
-
-## 7. Pull Requests by Default, With Proof & Dual-Model Review (`pr`)
-- By default, put finished code, site, or configuration changes on a clean branch and open a PR—never leave finished work uncommitted on `main`.
-- **Read the `pr` skill before opening or significantly updating any PR.** It enforces the pre-PR safety/secret/rollout check, automatic parallel cross-model adversarial review (**Sol + Fable**) on non-trivial PRs, strict scope triage (**Fix now** vs. **Next steps**), post-fix complexity check, and concrete observed proof (including screenshots in both the PR body and final summary for UI changes).
