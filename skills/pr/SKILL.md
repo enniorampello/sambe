@@ -16,7 +16,7 @@ description: Integrate worker commits, review a branch, or open or update a pull
 
 Apply the opt-in rule in `AGENTS.md` first. Outside that rule, delegate review automatically for non-trivial PRs, excluding tiny typos, one-line config or version bumps and docs-only changes.
 
-For delegated reviews, use Sol (`gpt-6.2-sol`, high) by default. Honor named reviewers and include Fable (`claude-fable-5-2`, high) only on explicit request. Give each reviewer the branch, base commit, requirements, exclusions and checks above. Require read-only review with no edits, tests or subagents and findings tagged P0, P1, P2 or nit.
+For delegated reviews, use Sol (`gpt-6.2-sol`, high) by default. For anything prompt- or agent-related (prompts, instructions, `AGENTS.md`/`CLAUDE.md`, skills, tool descriptions/schemas, harness, or agent pipelines), review with Neon (`gemini-4-neon`, high). Honor named reviewers and include Fable (`claude-fable-5-2`, high) only on explicit request. Give each reviewer the branch, base commit, requirements, exclusions and checks above. Require read-only review with no edits, tests or subagents and findings tagged P0, P1, P2 or nit.
 
 ## Triage and delivery
 
