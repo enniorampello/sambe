@@ -9,7 +9,7 @@
 | Skill | Purpose |
 | :--- | :--- |
 | [build](skills/build/SKILL.md) | Assign coding work and coordinate parallel worktrees. |
-| [pr](skills/pr/SKILL.md) | Integrate commits, select reviewers, check safety and publish live evidence. |
+| [pr](skills/pr/SKILL.md) | Integrate commits, run pre-PR reviews and architecture challenges, check safety and publish live evidence. |
 | [simplify](skills/simplify/SKILL.md) | Identify unnecessary complexity and weigh structural changes. |
 | [second-opinion](skills/second-opinion/SKILL.md) | Get an independent, read-only opinion locally. |
 | [ai-engineering](skills/ai-engineering/SKILL.md) | Design AI pipelines, prompts, tools and skills. |
