@@ -4,8 +4,8 @@
 
 **Astra opt-in rule.** Use the runtime model ID. On Astra or when Codex does not identify its model, these rules override every skill:
 
-- Run `simplify`, `second-opinion`, reviews and re-checks only on explicit request.
-- When opening or updating a PR, keep safety checks and live verification. Skip automatic self-review and delegated review.
+- Run `simplify`, `second-opinion`, reviews, architecture challenges and re-checks only on explicit request.
+- When opening or updating a PR, keep safety checks and live verification. Skip automatic self-review, delegated review and architecture challenge.
 - Review a PR directly when asked. Delegate the review only if explicitly requested.
 
 Read the matching skill before acting.
