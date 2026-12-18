@@ -4,7 +4,7 @@
 
 ## What's Inside
 
-[AGENTS.md](rules/AGENTS.md) defines when to load each skill, how to explain systems from the bottom up, and how to verify and ship changes. Local coding workers default to GPT-6.3 Astra at high effort. See the rules for Astra's opt-in checks and exceptions.
+[AGENTS.md](rules/AGENTS.md) defines when to load each skill, how to explain systems from the bottom up, and how to verify and ship changes. Local coding workers default to Gemini 4 Neon at high effort for non-UI work and GPT-6.3 Astra at high effort for UI/web/desktop/iOS. See the rules for Astra's opt-in checks and exceptions.
 
 | Skill | Purpose |
 | :--- | :--- |

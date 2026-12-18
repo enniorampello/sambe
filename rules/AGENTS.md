@@ -39,7 +39,7 @@ Read the matching skill before acting.
 - By default, commit finished code, site and configuration changes on a clean branch and open a PR following `pr`.
 
 ## 4. Worker Delegation
-- Default all local implementation workers, including UI and iOS, to GPT-6.3 Astra (`gpt-6.3-astra`) with `reasoningEffort: "high"` in isolated T3 worktrees. Use Anthropic Cloud only on explicit request.
+- Default all non-UI local implementation workers to Gemini 4 Neon (`antigravity/gemini-4-neon`, `thought_level: "high"`) in isolated T3 worktrees. Default UI/web/desktop/iOS implementation workers to GPT-6.3 Astra (`codex/gpt-6.3-astra`, `reasoningEffort: "high"`). Use Anthropic Cloud only on explicit request.
 - The task owner keeps research, planning, integration, live verification and PR delivery. A delegated agent owns the full task unless its brief limits the scope.
 - Keep interactive UI iteration single-agent. Keep second opinions local and read-only.
 
