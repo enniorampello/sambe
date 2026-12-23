@@ -39,8 +39,8 @@ Read the matching skill before acting.
 - By default, commit finished code, site and configuration changes on a clean branch and open a PR following `pr`.
 
 ## 4. Worker Delegation
-- Use Claude Opus 5.6 (`claude-opus-5-6`) for all design work, including mockups and visual or layout decisions during implementation.
-- Default all non-UI local implementation workers to Gemini 4 Neon (`antigravity/gemini-4-neon`, `thought_level: "high"`) in isolated T3 worktrees. Default UI/web/desktop/iOS implementation workers to GPT-6.3 Astra (`codex/gpt-6.3-astra`, `reasoningEffort: "high"`). Use Anthropic Cloud only on explicit request.
+- Use Claude Opus 5.6 (`claude-opus-5-6`) for all design and UI work, including implementation. Switch any such work already in progress to Opus 5.6.
+- Default all non-UI local implementation workers to Gemini 4 Neon (`antigravity/gemini-4-neon`, `thought_level: "high"`) in isolated T3 worktrees. Use Anthropic Cloud only on explicit request.
 - The task owner keeps research, planning, integration, live verification and PR delivery. A delegated agent owns the full task unless its brief limits the scope.
 - Keep interactive UI iteration single-agent. Keep second opinions local and read-only.
 
